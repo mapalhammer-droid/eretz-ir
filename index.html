@@ -730,6 +730,9 @@ function openBotRoom(){
 /* ===== אונליין: Firebase ===== */
 /* ===== הדבק כאן את ההגדרות מ-Firebase (Project settings > Your apps > Web app) ===== */
 const FIREBASE_CONFIG={apiKey: "AIzaSyDGInEXUp1otNg6FNQulJ0h8fNT3zC4Hy8",authDomain:"eretz-ir-8eb25.firebaseapp.com",projectId:"eretz-ir-8eb25",appId:"1:775882088253:web:79a774ee65701911b26f54"};
+  history.pushState({g:1},"");
+addEventListener("popstate",function(){if(confirm("לצאת מהמשחק? כל מה שעשית יימחק")){history.back();}else{history.pushState({g:1},"");}});
+addEventListener("beforeunload",function(e){e.preventDefault();e.returnValue="";});
 /* ================================================================================== */
 let DB=null;
 async function initFirebase(){
