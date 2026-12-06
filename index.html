@@ -734,6 +734,7 @@ const FIREBASE_CONFIG={apiKey: "AIzaSyDGInEXUp1otNg6FNQulJ0h8fNT3zC4Hy8",authDom
 addEventListener("popstate",function(){if(confirm("לצאת מהמשחק? כל מה שעשית יימחק")){history.back();}else{history.pushState({g:1},"");}});
 addEventListener("beforeunload",function(e){e.preventDefault();e.returnValue="";});
 /* ================================================================================== */
+  addEventListener("click",function(){if(!history.state||!history.state.g)history.pushState({g:1},"");},{once:true});
 let DB=null;
 async function initFirebase(){
   if(window.__TEST_DB__)return window.__TEST_DB__;            /* לבדיקות בלבד */
