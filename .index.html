@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ארץ עיר">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAFS0lEQVR42q1WTYhcxxH+qrr6vZmdWUvr3ZWzCRr9BeSAnSUCxUQkZ+PEEMgh4IsSjEMMsQnJ1df4GhOihPwhSI4muQWcS8jBxoc1OizSRQTJ9thYSN6R5V3t7Ex3V1UOb/bP0ay8IU0fHs2jvu+rrq766Nnjv8H2IqJAxEREhMMvdzd3dXf3nUPZ/WKuQoghCHM4PIID6l7MsmpSLWb7AKoQWiK1SMXcYBxKR8N9Ej0EKWVUSlKdAAhzS6QtUovUIezoYCYCfQ7ubrYdnTmoMgCggRQCqhBqkXovhkglgZ3YcbAOdzeCkaeiqZTQsAIMKGZqJoG5CqEKoQ6hFmmJtKsYnbHlnbmqmhE4pspwgJC3yv2743YVpGZKueGu7jmEpCpMFJgjc4PRrmJl3Jmtz/3kVO8bi1VXHI5pItwJlIflw5XBlT/fXB9soYrurmbZrFEjTWkKcwyhEonOndn62788t/T4kQx3czcQPQDCHe4gRmuu+ur3Ol/82qN//9mVe4NhJZLNRDUQEREDIKDBqGLA2M/98NTS40eGw6xj8+JRHO6a3cru1uxwj+JeXJMNh3nhVPf8j77MGZXsK3TeeWPMxEadufrEhcVszoGCAIT+NU0jjxW84UJwIFZII+9fUxCCgANns+NPzc8ea7OBeVcy7z5jEDuqGYkdcTgRWcbrrwwvPbdx+cXNjTUPYZKWELCx5pdf3Lz03MbrrwwtgxhukHaou0JGvCehvDetjSwH3BAr3Lqhq2+kRx6jm+/k62/nGMgNboiBrr+db76TH3mMVt9It25ojJi0BwcRfE9MfmB1EKEULBwPvWUZ9G2+F3pPSlGHA46i3ntS5nth0LfesiwcD6VgWqXJNAAtaM3i4q8619/KvWU5djKYebtNALL7sdPhhT92+6vl7DdjaxYlgR8caQrARERGZ46e+m5d4Fp8c+D/+PVQM55+uXX0C7x4gpdO1tm8ZBzw2OWANtDoKObumGnT3y4NV/46JqKS/OJr3fHIM5wYRNiX9c8P8JmlGU24kg/RxuXARoYgiEzFPRd/+qVWGXvJ+M7P21o81hCibK7loJYrB0SXCvfv+vW3UnPJR7/EP3itC0DdiejOe9pccvdRKmkqhkyLzgGjDfzlp5s3VvLCifDC77uLJ3iUHUCMuPO+/unH99fe1zNfj8//tlvNwKdcA0+lL1j7QPurZb7Hg772rxYJE5YSqH+1DPo63+P+aln7QEUwDYE/Mz1AIIAYOWHpTFh+plq/7afPx7MXYlYnBjGy+tkL8fT5uH7bl5+pls6EnLfnEsF9X7pk3+Qj5GHJW9o6Upl7iPj+qzPfulgvnOR2h/J2vatidoGe/11n7T1bOhuYoQUUUcaaNouTm/l/KXA3c2PfvDv+cGUQmUxNFQB6T4SqRTlt17uDCDmhalHvidDgmVrF/NGVT9ZvjyzAzHcyxnsdR8rqNa5cvvHxu/dnZmIQIqKc4SAWIiYKE+fEQg7KGSBioZmZ+Mmt4cof/m3ijWfRbW8UvnL02RhCZG4sV5BQhtp/8+PYlfZcRUyu7rpv2jS7OXf1tFHeffPOv169dvejzSI+Snlcylh1pDouRWx7hCbVwEwpo4r3BsN//uLq7GK77j78qadhWb8zsuBFfCvlsWpSzWZqZu6iZkk1qjYKmlqqRKpW+PTTLbr3EPPlDie3Gkk1jctYtaGfVJOqmokDSVVK2XFLjaBxYWZiIj8QgAA317xrGicYpSRVb8q0mI1KadxSE11U/3fraDYuZVRKY08nKU6qzR8phInj+P+a30aHuqdDcn+off8PTAiJpw+2PGkAAAAASUVORK5CYII=">
+<title>ארץ עיר אונליין</title>
+<script>
+/* ערכת צבעים: נבחרת במסך הפתיחה ונשמרת בטלפון. ברירת מחדל: לפי הגדרת הטלפון */
+(function(){var t=null;try{t=localStorage.getItem("eretz_theme")}catch(e){}
+if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";
+document.documentElement.setAttribute("data-theme",t);})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== צבעים: כהה (ברירת מחדל) ובהיר ===== */
+:root{--bg:#0f172a;--card:#1e293b;--panel:#0b1324;--line:#334155;--text:#f8fafc;--muted:#cbd5e1;--faint:#94a3b8;--accent:#fbbf24;--amber:#f59e0b;--amber-ink:#0f172a;--blue:#0369a1;--green:#047857;--rose:#be123c;--ok:#6ee7b7;--ok-bg:rgba(16,185,129,.14);--ok-line:#10b981;--bad:#fda4af;--bad-bg:rgba(225,29,72,.18);--bad-line:#e11d48;--input:#020617;--chip:#475569;--chip-ink:#ffffff;--shadow:0 12px 30px -12px rgba(0,0,0,.7);color-scheme:dark}
+:root[data-theme="light"]{--bg:#eef2f7;--card:#ffffff;--panel:#f1f5f9;--line:#cbd5e1;--text:#0f172a;--muted:#334155;--faint:#5b6b80;--accent:#b45309;--amber:#f59e0b;--amber-ink:#0f172a;--blue:#0369a1;--green:#047857;--rose:#be123c;--ok:#047857;--ok-bg:#ecfdf5;--ok-line:#10b981;--bad:#be123c;--bad-bg:#fff1f2;--bad-line:#e11d48;--input:#ffffff;--chip:#e2e8f0;--chip-ink:#0f172a;--shadow:0 12px 30px -14px rgba(15,23,42,.3);color-scheme:light}
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Heebo',system-ui,sans-serif;font-size:17px;line-height:1.5;background:var(--bg);color:var(--text);padding-top:env(safe-area-inset-top,0px)}
+h1,h2,h3,p,ul{margin:0}ul{list-style:none;padding:0}
+button,input{font-family:inherit;font-size:inherit;color:inherit;margin:0}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.hidden{display:none!important}
+.wrap{max-width:36rem;margin:0 auto;padding:12px 12px 110px}
+.wrap>*+*{margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.stack>*+*{margin-top:12px}.stack-s>*+*{margin-top:6px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrapx{flex-wrap:wrap}
+.grow{flex:1;min-width:0}.center{text-align:center}.block{display:block}.bold{font-weight:800}
+.small{font-size:15px}.muted{color:var(--faint)}.warn{color:var(--bad)}.big{font-size:30px;font-weight:900;color:var(--accent)}
+.title{font-size:22px;font-weight:900}
+.label{font-size:16px;font-weight:800;color:var(--muted);margin-bottom:8px}
+/* כפתורים – לפחות 44 פיקסלים לגעת בנוחות */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:6px 16px;border-radius:14px;font-weight:900;font-size:18px;text-align:center}
+.btn:disabled{opacity:.45}
+.btn-amber{background:var(--amber);color:var(--amber-ink)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn-auto{width:auto}
+.btn-small{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;font-weight:800;font-size:16px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.btn-small.yes{background:var(--green);border-color:var(--green);color:#fff}
+.link{min-height:44px;padding:0 6px;font-size:15px;color:var(--faint);text-decoration:underline}
+.input{width:100%;min-height:52px;font-size:18px;background:var(--input);border:2px solid var(--line);border-radius:14px;padding:0 14px;color:var(--text)}
+.input::placeholder{color:var(--faint);opacity:1}
+.input:focus{border-color:#38bdf8;outline:none}
+#input-room-code::placeholder{letter-spacing:normal;font-weight:400}
+.input.ok{border-color:var(--ok-line)}.input.bad{border-color:var(--bad-line)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:46px;min-width:52px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:16px}
+.seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg button:disabled{opacity:1;cursor:default}
+.seg button:disabled[aria-pressed="false"]{opacity:.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.cat-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:16px}
+.cat-chip[aria-pressed="true"]{border-color:var(--ok-line);background:var(--ok-bg)}
+.cat-chip[aria-pressed="false"]{color:var(--faint);text-decoration:line-through}
+.cat-chip.fixed{border-style:dashed;color:var(--faint)}
+.cat-chip .x{min-width:32px;min-height:32px;border-radius:999px;background:var(--line);font-size:14px}
+.theme-btn svg{width:22px;height:22px}
+/* מסך הפתיחה */
+.logo{width:120px;margin:0 auto;display:block}
+/* חדר המתנה */
+.code{font-size:40px;font-weight:900;letter-spacing:.2em;color:var(--accent);direction:ltr;line-height:1.1}
+.player{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:14px;background:var(--panel);font-weight:700}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;flex-shrink:0}
+.tag{font-size:13px;font-weight:800;color:var(--accent)}
+/* מסך המשחק */
+.gamebar{position:sticky;top:8px;z-index:20;padding:10px 12px}
+#valid-line{white-space:nowrap}
+.letter-box{display:flex;flex-direction:column;align-items:center;min-width:60px;padding:2px 12px;border:2px solid var(--amber);border-radius:14px;background:var(--panel);line-height:1.1}
+.letter-box .tiny{font-size:12px;color:var(--faint)}
+.letter-box b{font-size:32px;font-weight:900;color:var(--accent)}
+.timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:20px;padding:4px 12px;border-radius:12px;background:var(--panel);border:2px solid var(--line);direction:ltr}
+.timer.low{color:var(--bad);border-color:var(--bad-line)}
+.cat-label{font-size:19px;font-weight:900;color:var(--accent)}
+.fields>*+*{margin-top:8px}
+.icon-btn{min-width:48px;min-height:48px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:900;color:var(--faint);flex-shrink:0}
+.add-btn{margin-top:8px;min-height:44px;padding:0 14px;border-radius:12px;border:2px dashed var(--line);font-weight:800;font-size:15px;color:var(--muted)}
+.hint{font-size:14px;font-weight:700;color:var(--bad)}
+/* הספירה לאחור + ביטול עצירה (לחיצה ארוכה) */
+.cd-bar{position:fixed;top:0;left:0;right:0;z-index:40;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 0}
+.cd-inner{max-width:36rem;margin:0 auto;background:#be123c;color:#fff;border:2px solid #fcd34d;border-radius:18px;padding:10px 14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.cd-sec{font-size:38px;font-weight:900;color:#fde68a;font-variant-numeric:tabular-nums;line-height:1}
+.dot{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3);flex-shrink:0;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hold{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:999px;border:2px dashed #fff;background:rgba(0,0,0,.28);color:#fff;font-weight:800;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold .fill{position:absolute;inset:0;background:rgba(255,255,255,.4);transform:scaleX(0);transform-origin:right center}
+.hold.holding .fill{transform:scaleX(1);transition:transform 1.2s linear}
+.hold .lbl{position:relative;pointer-events:none}
+/* מסך הניקוד */
+.srow{display:flex;align-items:center;gap:8px;padding:8px;border-radius:14px}
+.srow.me{background:var(--panel)}
+.sname{width:74px;font-weight:800;font-size:15px;color:var(--muted);flex-shrink:0;overflow-wrap:anywhere;line-height:1.25}
+.swords{flex:1;display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.wchip{min-height:44px;padding:4px 12px;border-radius:12px;border:2px solid var(--ok-line);background:var(--ok-bg);font-weight:800;font-size:16px;color:var(--text);max-width:100%;overflow-wrap:anywhere}
+.wchip.bad{border-color:var(--bad-line);background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.pts{min-width:52px;min-height:44px;border-radius:12px;font-weight:900;font-size:18px;flex-shrink:0}
+.p15{background:var(--amber);color:var(--amber-ink)}.p10{background:var(--blue);color:#fff}.p5{background:var(--chip);color:var(--chip-ink)}.p0{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad-line)}
+.prop{padding:12px;border-radius:14px;background:var(--panel);border:2px solid var(--line)}
+.prop.passed{border-color:var(--ok-line)}.prop.failed{opacity:.65}
+.prop>*+*{margin-top:8px}
+.tchip{padding:6px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:16px}
+.tchip b{color:var(--accent)}
+.ready-list{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:16px;font-weight:700}
+.end-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--panel)}
+.end-row.me{outline:2px solid var(--amber)}
+.medal{font-size:26px;min-width:36px;text-align:center;font-weight:900}
+/* חלונות קופצים */
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:36rem;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto}
+.sheet>*+*{margin-top:10px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55;display:flex;align-items:center;justify-content:center;padding:16px}
+.req-box{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;max-width:36rem;margin:0 auto}
+.req-box>*+*{margin-top:8px}
+.req{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:2px solid var(--amber);border-radius:16px;padding:8px 12px;box-shadow:var(--shadow);font-weight:800}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:70;background:var(--card);color:var(--text);border:2px solid var(--amber);font-weight:800;font-size:16px;padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);max-width:calc(100% - 24px);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="card row between" style="padding:10px 14px">
+  <h1 class="title">ארץ עיר אונליין</h1>
+  <button id="btn-open-learned" class="btn-small" type="button">🧠 פסולות (<span id="learned-badge">0</span>)</button>
+</header>
+
+<!-- ===== מסך 1: פתיחה (שם + בהיר/כהה + כניסה) ===== -->
+<main id="screen-name" class="card stack">
+  <svg viewBox="0 0 200 200" class="logo" role="img" aria-label="להבה סגולה">
+    <defs><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <path d="M100 8C110 45 160 70 160 125C160 165 132 192 100 192C68 192 40 165 40 125C40 95 58 80 66 58C78 78 82 88 92 90C86 60 90 32 100 8Z" fill="#a855f7" opacity=".55" filter="url(#gl)"/>
+    <path d="M30 152C34 130 50 120 46 100C62 114 70 134 64 158C58 174 34 174 30 152Z" fill="#6d28d9"/>
+    <path d="M30 152C34 130 50 120 46 100C62 114 70 134 64 158C58 174 34 174 30 152Z" fill="#6d28d9" transform="translate(200 0) scale(-1 1)"/>
+    <path d="M100 8C110 45 160 70 160 125C160 165 132 192 100 192C68 192 40 165 40 125C40 95 58 80 66 58C78 78 82 88 92 90C86 60 90 32 100 8Z" fill="#7c3aed"/>
+    <path d="M100 60C108 88 140 105 140 135C140 163 122 180 100 180C78 180 60 163 60 135C60 115 72 105 80 88C88 102 92 108 98 108C94 90 94 75 100 60Z" fill="#a855f7"/>
+    <path d="M100 118C106 132 120 140 120 156C120 168 111 176 100 176C89 176 80 168 80 156C80 145 90 138 100 118Z" fill="#e9d5ff"/>
+  </svg>
+  <h2 class="center title">ברוכים הבאים לארץ עיר</h2>
+  <div>
+    <label for="input-name" class="label block">איך קוראים לך?</label>
+    <input id="input-name" type="text" maxlength="15" placeholder="הקלד/י שם" class="input" autocomplete="nickname" enterkeyhint="go">
+  </div>
+  <div>
+    <div class="label">איך המסך ייראה?</div>
+    <div class="seg" id="theme-group" role="group" aria-label="בחירת רקע">
+      <button type="button" class="theme-btn grow row" data-theme-pick="light" aria-pressed="false" style="justify-content:center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>בהיר</button>
+      <button type="button" class="theme-btn grow row" data-theme-pick="dark" aria-pressed="false" style="justify-content:center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>כהה</button>
+    </div>
+  </div>
+  <p id="name-err" class="hidden center warn bold small"></p>
+  <button id="btn-enter" class="btn btn-amber" type="button">כניסה</button>
+</main>
+
+<!-- ===== מסך 2: בחירת משחק ===== -->
+<main id="screen-lobby" class="hidden stack">
+  <div class="card row between">
+    <div class="bold">שלום, <span id="hello-name" style="color:var(--accent)"></span> 👋</div>
+    <button id="btn-change-name" class="link" type="button">החלף שם</button>
+  </div>
+  <section class="card stack">
+    <h2 class="bold" style="color:#38bdf8">🤖 משחק נגד בוט</h2>
+    <div class="seg" id="diff-group" role="group" aria-label="רמת הבוט">
+      <button type="button" data-diff="easy" aria-pressed="false" class="grow">קל</button>
+      <button type="button" data-diff="medium" aria-pressed="true" class="grow">בינוני</button>
+      <button type="button" data-diff="hard" aria-pressed="false" class="grow">קשה</button>
+    </div>
+    <button id="btn-start-bot" class="btn btn-blue" type="button">להגדרות ולהתחלה</button>
+  </section>
+  <section class="card stack">
+    <div><h2 class="bold" style="color:var(--ok)">📱 אונליין עם חברים</h2><span id="conn-badge" class="small muted">מתחבר…</span></div>
+    <button id="btn-create-room" class="btn btn-green" type="button">צור חדר</button>
+    <div>
+      <label for="input-room-code" class="label block">יש לך קוד מחבר/ה?</label>
+      <div class="row"><input id="input-room-code" type="text" inputmode="numeric" maxlength="4" placeholder="4 ספרות" class="input grow center" style="letter-spacing:.3em;font-weight:900;direction:ltr" autocomplete="off"><button id="btn-join-room" class="btn btn-amber btn-auto" type="button">הצטרף</button></div>
+    </div>
+  </section>
+  <p id="lobby-err" class="hidden center warn bold small"></p>
+</main>
+
+<!-- ===== מסך 3: צור חדר / חדר המתנה + הגדרות ===== -->
+<main id="screen-room" class="hidden stack">
+  <section class="card stack">
+    <div class="row between">
+      <h2 class="title" id="room-title">חדר המתנה</h2>
+      <button id="btn-leave-room" class="link" type="button">יציאה</button>
+    </div>
+    <div id="room-code-box" class="row between wrapx">
+      <div><span class="small muted">קוד החדר</span><div id="display-code" class="code">----</div></div>
+      <button id="btn-invite" class="btn btn-blue btn-auto" type="button">🔗 הזמנת חברים</button>
+    </div>
+    <div id="room-bot-box" class="small muted"></div>
+  </section>
+  <section id="players-box" class="card">
+    <div class="label">שחקנים בחדר (<span id="wait-count">1</span>)</div>
+    <ul id="wait-list" class="stack-s"></ul>
+  </section>
+  <section class="card">
+    <div class="row between"><h2 class="bold">הגדרות המשחק</h2><span id="settings-who" class="small muted"></span></div>
+    <div id="settings" class="stack" style="margin-top:12px"></div>
+  </section>
+  <button id="btn-start" class="btn btn-amber" type="button">🎲 הגרל אות והתחל</button>
+  <p id="start-note" class="hidden center muted bold"></p>
+</main>
+
+<!-- ===== מסך 4: משחק (סיבוב + בדיקה וניקוד) ===== -->
+<section id="screen-game" class="hidden stack">
+  <div id="cd-bar" class="cd-bar hidden" role="alert">
+    <div class="cd-inner stack-s">
+      <div class="row between">
+        <div class="row"><span class="dot"></span><span class="bold"><span id="cd-name"></span> סיים/ה! הזמן שנשאר:</span></div>
+        <div id="cd-sec" class="cd-sec">10</div>
+      </div>
+      <div class="row wrapx">
+        <button id="cd-cancel" class="hold hidden" type="button" aria-label="לחצתי בטעות – החזק/י כדי לבטל את העצירה"><span class="fill"></span><span class="lbl">✋ לחצתי בטעות – החזק/י לביטול</span></button>
+        <span id="cd-note" class="small"></span>
+      </div>
+    </div>
+  </div>
+  <div class="card gamebar">
+    <div class="row between">
+      <div class="row">
+        <div class="letter-box"><span class="tiny">אות</span><b id="round-letter">א</b></div>
+        <div><div class="bold" id="round-label">סיבוב 1</div><div class="small muted" id="valid-line"></div></div>
+      </div>
+      <div class="row" style="gap:6px"><span id="timer" class="timer hidden">0:00</span><button id="btn-exit" class="btn-small" type="button" aria-label="יציאה מהמשחק" style="min-width:44px;padding:0 10px">✕</button></div>
+    </div>
+  </div>
+  <div id="play-area" class="stack">
+    <div id="board" class="stack"></div>
+    <div class="card stack">
+      <button id="btn-finish" class="btn btn-amber" type="button" disabled>סיימתי! 🏁</button>
+      <button id="btn-done" class="btn btn-ghost" type="button">🤷 אין לי עוד – אפשר לסיים בלעדיי</button>
+      <p id="play-status" class="small muted center"></p>
+    </div>
+  </div>
+  <div id="score-area" class="hidden stack">
+    <div id="props-box"></div>
+    <p class="small muted center">לחיצה על מילה או על הניקוד = הצעה לתקן</p>
+    <div id="score-board" class="stack"></div>
+    <div id="ready-box" class="card stack"></div>
+  </div>
+  <div class="card"><div class="label">ניקוד מצטבר</div><div id="total-scores" class="chips"></div></div>
+</section>
+
+<!-- ===== מסך 5: סוף המשחק ===== -->
+<main id="screen-end" class="hidden stack">
+  <section class="card stack">
+    <h2 class="title center">🏆 סוף המשחק!</h2>
+    <p id="end-sub" class="center muted"></p>
+    <ul id="end-list" class="stack-s"></ul>
+  </section>
+  <button id="btn-new-game" class="btn btn-amber" type="button">🔄 משחק חדש עם אותם חברים</button>
+  <p id="end-wait" class="hidden center muted bold">מחכים שיוצר/ת החדר יתחיל/תתחיל משחק חדש…</p>
+  <button id="btn-end-exit" class="btn btn-ghost" type="button">יציאה למסך הבחירה</button>
+</main>
+</div>
+
+<!-- חלון: מילים פסולות -->
+<div id="modal-learned" class="hidden modal-bg">
+  <div class="card stack" style="max-width:28rem;width:100%">
+    <div class="row between"><h3 class="bold">🧠 מילים שנפסלו (0 נק׳)</h3><button id="btn-close-learned" class="btn-small" type="button" aria-label="סגור">✕</button></div>
+    <p class="small muted">מילים שנפסלו בהצבעה נשמרות כאן ונפסלות אוטומטית במשחקים הבאים שתפתח/י.</p>
+    <div id="learned-list" class="stack-s" style="max-height:50vh;overflow:auto"></div>
+    <div class="row between"><button id="btn-clear-learned" class="btn-small" type="button" style="color:var(--bad)">אפס רשימה</button><button id="btn-close-learned-2" class="btn-small" type="button">סגור</button></div>
+  </div>
+</div>
+<!-- חלון תחתון: פעולות -->
+<div id="sheet" class="hidden sheet-bg">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h3 id="sheet-title" class="title"></h3>
+    <p id="sheet-sub" class="muted small"></p>
+    <div id="sheet-items" class="stack-s"></div>
+    <button id="sheet-cancel" class="btn btn-ghost" type="button">ביטול</button>
+  </div>
+</div>
+<div id="req-box" class="hidden req-box"></div>
+<div id="toast" class="hidden toast" role="status"></div>
+
+<script>
+(() => {
+"use strict";
+/* ===== קטגוריות בסיס (אפשר להוסיף עד 3 משלכם במסך "צור חדר") ===== */
+const BASE_CATS=[{key:"country",label:"ארץ"},{key:"city",label:"עיר"},{key:"animal",label:"חי"},{key:"plant",label:"צומח"},{key:"object",label:"דומם"},{key:"name",label:"שם"},{key:"profession",label:"מקצוע"},{key:"movie",label:"סרט"}];
+const MAX_CUSTOM=3, MIN_CATS=3, STOP_SECONDS=10, HOLD_MS=1200, SKIP_AFTER_MS=30000;
+/* ===== המילים של הבוט (מהגרסה של מפל) ===== */
+const LETTERS="אבגדהוזחטיכלמנסעפצקרשת".split("");
+const FINALS={"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
+const W=(a,b,c,d,e,f,g)=>({country:a,city:b,animal:c,plant:d,object:e,profession:f,movie:g});
+const BOT={
+"א":W(["איטליה","ארגנטינה"],["אילת","אשדוד"],["אריה","ארנב"],["אבטיח","אגס"],["ארון","אבן"],["אדריכל","אופה"],["אלאדין"]),
+"ב":W(["ברזיל","בלגיה"],["בת ים","בני ברק"],["ברבור","ברווז"],["בננה","בצל"],["בקבוק","בלון"],["בנאי","במאי"],["באטמן","במבי"]),
+"ג":W(["גרמניה"],["גדרה","גבעתיים"],["גמל","גורילה"],["גזר","גפן"],["גרב","גיטרה"],["גנן","גיאולוג"],["גריז"]),
+"ד":W(["דנמרק"],["דימונה"],["דוב","דולפין"],["דובדבן","דקל"],["דלת","דלי"],["דוור","דייג"],["דמבו"]),
+"ה":W(["הולנד","הודו"],["הרצליה"],["היפופוטם"],["הדס"],["הגה"],["הנדסאי"],["התחלה"]),
+"ו":W(["ונצואלה"],["ורשה","וינה"],["וולבי"],["ורד","וניל"],["וילון"],["וטרינר"],["וול-אי"]),
+"ז":W(["זמביה"],["זכרון יעקב"],["זברה","זאב"],["זית"],["זכוכית"],["זמר","זגג"],["זורו"]),
+"ח":W(["חוף השנהב"],["חיפה","חולון"],["חתול","חמור"],["חסה","חיטה"],["חלון","חבל"],["חקלאי"],["חומות של תקווה"]),
+"ט":W(["טורקיה"],["טבריה","טוקיו"],["טווס","טיגריס"],["טרגון"],["טלפון","טבעת"],["טייס","טבח"],["טיטאניק"]),
+"י":W(["ישראל","יפן"],["ירושלים","יבנה"],["יעל","יונה"],["יסמין"],["יומן","יהלום"],["ימאי"],["יומני הנסיכה"]),
+"כ":W(["כווית"],["כפר סבא","כרמיאל"],["כלב","כבשה"],["כרוב"],["כיסא","כוס"],["כבאי"],["כוכב הקופים"]),
+"ל":W(["לבנון","ליטא"],["לוד","לונדון"],["לביאה"],["לימון"],["לוח"],["ליצן"],["לשבור את הקרח"]),
+"מ":W(["מצרים","מקסיקו"],["מודיעין","מטולה"],["מדוזה"],["מלפפון","מנגו"],["מחשב","מזלג"],["מורה","מהנדס"],["מלך האריות","מטריקס"]),
+"נ":W(["נורווגיה","נפאל"],["נתניה","נהריה"],["נמר","נחש"],["נענע"],["נעל","נר"],["נגר","נהג"],["נמו"]),
+"ס":W(["ספרד","סין"],["סכנין","סידני"],["סוס","סנאי"],["סלק","סלרי"],["ספר","ספה"],["סופר"],["ספיידרמן"]),
+"ע":W(["עיראק","עומאן"],["עכו","עפולה"],["עכבר","עורב"],["עגבנייה","ענבים"],["עיפרון","עט"],["עיתונאי"],["עידן הקרח"]),
+"פ":W(["פורטוגל","פולין"],["פתח תקווה","פריז"],["פיל","פינגווין"],["פלפל"],["פטיש","פסנתר"],["פסל","פקיד"],["פינוקיו"]),
+"צ":W(["צרפת"],["צפת"],["צב","צבי"],["צנון","צבר"],["צלחת","צעיף"],["צייר","צלם"],["צעצוע של סיפור"]),
+"ק":W(["קנדה","קפריסין"],["קיסריה"],["קוף","קיפוד"],["קישוא","קקטוס"],["קערה","קומקום"],["קצב","קוסם"],["קוקו"]),
+"ר":W(["רוסיה","רומניה"],["רחובות","רמלה"],["ראם"],["רימון","רקפת"],["רדיו"],["רופא","רוקח"],["רוקי"]),
+"ש":W(["שוודיה","שווייץ"],["שדרות","שהם"],["שועל","שפן"],["שזיף","שום"],["שולחן","שעון"],["שוטר","שף"],["שרק","שלגיה"]),
+"ת":W(["תאילנד","תימן"],["תל אביב"],["תוכי","תנין"],["תפוח","תות"],["תיק","תנור"],["תופר"],["תור"])
+};
+const BOT_NAMES={"א":["אורי","אביגיל"],"ב":["בר","בן"],"ג":["גיא","גלי"],"ד":["דניאל","דנה"],"ה":["הדר","הילה"],"ו":["ורד","ויקי"],"ז":["זיו","זוהר"],"ח":["חן","חיים"],"ט":["טל","טליה"],"י":["יואב","יעל"],"כ":["כרמל","כפיר"],"ל":["ליאור","ליה"],"מ":["מאיה","מתן"],"נ":["נועה","נדב"],"ס":["סהר","סתיו"],"ע":["עומר","עדי"],"פ":["פלג","פנינה"],"צ":["צליל","צור"],"ק":["קרן","קובי"],"ר":["רוני","רותם"],"ש":["שירה","שחר"],"ת":["תמר","תומר"]};
+Object.keys(BOT).forEach(l=>{BOT[l].name=BOT_NAMES[l]||[]});
+
+/* ===== עזרים ===== */
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").replace(/\s+/g," ").trim();
+/* מפתח השוואה: "תל-אביב" = "תל אביב", בלי גרשיים וניקוד */
+const key=s=>norm(String(s||"").replace(/[֑-ׇ]/g,m=>m==="־"?" ":"").replace(/[-–—_]/g," ").replace(/['"`׳״’‘“”]/g,""));
+const fc=w=>FINALS[w.charAt(0)]||w.charAt(0);
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const DEF_SETTINGS={rounds:5,words:3,time:180,cats:BASE_CATS.map(c=>({...c}))};
+function loadSettings(){const s=LS.get("eretz_settings_v3",null);if(!s||!Array.isArray(s.cats)||s.cats.length<MIN_CATS)return clone(DEF_SETTINGS);return{rounds:s.rounds??5,words:s.words??3,time:s.time??180,cats:s.cats}}
+
+/* ===== מצב המשחק ===== */
+const S={myId:"",myName:"",mode:"bot",diff:"medium",host:false,code:"",
+  room:null,players:{},props:{},reqs:[],
+  my:{rk:"",fields:{}},           /* מה שאני כותב בסיבוב הנוכחי */
+  settings:loadSettings(),disq:LS.get("eretz_disq_v2",{}),
+  unsubs:[],bt:[],busy:{},syncT:null,setT:null,dirty:false,lastPhase:"",lastRK:"",hostReadyAt:0};
+const RK=(R=S.room)=>R?(R.game||1)+"-"+(R.round||0):"";
+const isBot=()=>S.mode==="bot";
+const cats=()=>(S.room&&S.room.settings&&S.room.settings.cats)||S.settings.cats;
+const minNeed=()=>Math.max(1,Math.ceil(cats().length*0.7));
+const allPlayers=()=>Object.values(S.players).sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0));
+const humans=()=>allPlayers().filter(p=>!p.isBot);
+const mkPlayer=(id,name,isBotP)=>({id,name,isBot:!!isBotP,joinedAt:Date.now(),answers:{},ansRK:"",doneRK:"",readyRK:"",readyN:-1});
+const catLabel=k=>(cats().find(c=>c.key===k)||{}).label||"";
+const pName=id=>(S.players[id]&&S.players[id].name)||"שחקן/ית שיצא/ה";
+
+const toast=m=>{const e=$("toast");e.textContent=m;e.classList.remove("hidden");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.add("hidden"),3000)};
+const show=n=>["name","lobby","room","game","end"].forEach(s=>$("screen-"+s).classList.toggle("hidden",s!==n));
+
+/* ===== בדיקת מילה ===== */
+const disqList=()=>isBot()?S.disq:((S.room&&S.room.disq)||{});
+function checkWord(cat,k,letter){
+  if(!k)return{ok:false,why:""};
+  if(fc(k)!==fc(letter))return{ok:false,why:"לא מתחיל ב-"+letter};
+  if(k.replace(/\s/g,"").length<2)return{ok:false,why:"קצר מדי"};
+  if((disqList()[cat]||[]).includes(k))return{ok:false,why:"ברשימת הפסולות"};
+  return{ok:true,why:""};
+}
+/* ===== רשימת פסולות (נשמרת בטלפון) ===== */
+const saveDisq=()=>LS.set("eretz_disq_v2",S.disq);
+const badge=()=>{$("learned-badge").textContent=Object.values(S.disq).reduce((a,b)=>a+((b&&b.length)||0),0)};
+function learn(cat,k){if(!k||!BASE_CATS.some(c=>c.key===cat))return;S.disq[cat]=S.disq[cat]||[];if(!S.disq[cat].includes(k)){S.disq[cat].push(k);saveDisq();badge()}}
+function unlearn(cat,k){const a=S.disq[cat];if(!a)return;const i=a.indexOf(k);if(i>=0){a.splice(i,1);saveDisq();badge()}}
+
+/* ===== הצבעות ===== */
+const needVotes=N=>Math.floor(N/2)+1;
+function voteCount(p){const v=p.votes||{};const hs=humans();return{yes:hs.filter(h=>v[h.id]===true).length,no:hs.filter(h=>v[h.id]===false).length,N:hs.length}}
+function propState(p){const{yes,no,N}=voteCount(p);const nd=needVotes(N);if(yes>=nd)return"passed";if(no>N-nd)return"failed";return"open"}
+const propsNow=()=>{const rk=RK();return Object.values(S.props).filter(p=>p.rk===rk).sort((a,b)=>(a.at||0)-(b.at||0))};
+const openPropsNeedingMyVote=()=>propsNow().filter(p=>propState(p)==="open"&&(p.votes||{})[S.myId]===undefined);
+const isReady=p=>!!p&&p.readyRK===RK()&&p.readyN===propsNow().length;
+const allReady=()=>{const hs=humans();return hs.length>0&&hs.every(isReady)};
+const allDone=()=>{const rk=RK();const hs=humans();return hs.length>0&&hs.every(p=>p.doneRK===rk)};
+
+/* ===== חישוב ניקוד: 15 = רק לך יש תשובה, 10 = תשובה ייחודית, 5 = אותה תשובה כמו מישהו ===== */
+function calc(){
+  const R=S.room,rk=RK(R),all=allPlayers(),rej=new Set(),acc=new Set(),mrg={},man={};
+  propsNow().filter(p=>propState(p)==="passed").forEach(p=>{const k=p.cat+"|"+p.word;
+    if(p.type==="reject")rej.add(k);else if(p.type==="accept")acc.add(k);
+    else if(p.type==="merge"&&!mrg[k])mrg[k]=p.word2;else if(p.type==="score")man[p.pid+"|"+p.cat]=p.pts});
+  const out={};all.forEach(p=>out[p.id]={cats:{},total:0});
+  cats().forEach(cat=>{
+    const vm={};let active=0;
+    all.forEach(p=>{
+      const raw=p.ansRK===rk?((p.answers||{})[cat.key]||[]):[];
+      const seen=new Set(),list=[];
+      raw.forEach(w0=>{const w=norm(w0),k=key(w0);if(!k||seen.has(k))return;seen.add(k);
+        const id=cat.key+"|"+k,ck=mrg[id]||k;let ok,why="";
+        if(acc.has(id)){ok=true}else if(rej.has(id)){ok=false;why="נפסל בהצבעה"}else{const r=checkWord(cat.key,k,R.letter);ok=r.ok;why=r.why}
+        list.push({w,k,ck,valid:ok,why,merged:ck!==k})});
+      vm[p.id]=list;if(list.some(x=>x.valid))active++;
+    });
+    all.forEach(p=>{
+      const mine=vm[p.id].filter(x=>x.valid);let pts;
+      if(!mine.length)pts=0;
+      else if(active===1)pts=15;
+      else{const others=new Set(all.filter(o=>o.id!==p.id).flatMap(o=>vm[o.id].filter(x=>x.valid).map(x=>x.ck)));pts=mine.some(x=>!others.has(x.ck))?10:5}
+      const mk=p.id+"|"+cat.key,manual=mk in man;if(manual)pts=man[mk];
+      out[p.id].cats[cat.key]={pts,words:vm[p.id],manual};out[p.id].total+=pts;
+    });
+  });
+  return out;
+}
+
+/* ===== שכבת נתונים: אונליין (Firebase) או מקומי (בוט) ===== */
+const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+function applyPatch(t,p){for(const k in p){const v=p[k];if(isObj(v)&&Object.keys(v).length&&isObj(t[k]))applyPatch(t[k],v);else t[k]=v==null?v:clone(v)}}
+const roomRef=()=>DB.doc("rooms/"+S.code);
+const playerRef=id=>DB.doc("rooms/"+S.code+"/players/"+id);
+const propRef=id=>DB.doc("rooms/"+S.code+"/props/"+id);
+/* עדכון החדר בבדיקה (טרנזקציה): אם כמה טלפונים מנסים יחד – רק אחד מצליח */
+async function roomTx(fn){
+  if(isBot()){const p=fn(clone(S.room));if(p){applyPatch(S.room,p);onRoom(S.room)}return!!p}
+  try{return await DB.tx("rooms/"+S.code,fn)}catch(e){return false}
+}
+async function updatePlayer(id,patch){
+  if(isBot()){if(S.players[id]){applyPatch(S.players[id],patch);onPlayers()}return}
+  try{await playerRef(id).update(patch)}catch(e){toast("שגיאת סנכרון – בדקו חיבור")}
+}
+async function putProp(p){if(isBot()){S.props[p.id]=p;onProps();return}try{await propRef(p.id).set(p)}catch(e){toast("ההצעה לא נשלחה")}}
+async function voteProp(id,yes){if(isBot()){S.props[id].votes[S.myId]=yes;onProps();return}try{await propRef(id).update({votes:{[S.myId]:yes}})}catch(e){toast("ההצבעה לא נשלחה")}}
+
+/* ===== מעברים בין שלבי המשחק ===== */
+function pickLetter(used){let pool=LETTERS.filter(l=>!used.includes(l));if(!pool.length){used.length=0;pool=LETTERS}return pool[Math.floor(Math.random()*pool.length)]}
+function busy(k,ms){if(S.busy[k]&&Date.now()<S.busy[k])return true;S.busy[k]=Date.now()+(ms||1500);return false}
+async function startGame(){
+  if(busy("start"))return;const set=clone(S.settings),disq=clone(S.disq);
+  await roomTx(d=>{if(d.phase!=="waiting")return null;const used=[],l=pickLetter(used);used.push(l);
+    return{phase:"playing",settings:set,round:1,letter:l,used,history:[],roundEnd:set.time?Date.now()+set.time*1000:0,finisher:null,cdEnd:0,disq}});
+}
+async function finish(){
+  const R=S.room,rk=RK(R);if(R.phase!=="playing"||myValidCount()<minNeed())return;
+  await flushSync();
+  await roomTx(d=>(RK(d)===rk&&d.phase==="playing")?{phase:"countdown",finisher:{id:S.myId,name:S.myName},cdEnd:Date.now()+STOP_SECONDS*1000}:null);
+}
+/* ביטול עצירה: רק מי שעצר, פעם אחת בסיבוב, בלחיצה ארוכה */
+async function cancelStop(){
+  const rk=RK();
+  const ok=await roomTx(d=>(RK(d)===rk&&d.phase==="countdown"&&d.finisher&&d.finisher.id===S.myId&&(d.cancels||{})[S.myId]!==rk)?{phase:"playing",finisher:null,cdEnd:0,cancels:{[S.myId]:rk}}:null);
+  if(ok)toast("העצירה בוטלה – ממשיכים!");
+}
+async function endRound(rk){
+  if(busy("end"+rk,2000))return;await flushSync();
+  await roomTx(d=>(RK(d)===rk&&(d.phase==="playing"||d.phase==="countdown"))?{phase:"scoring"}:null);
+}
+function roundTotals(){const res=calc(),s={},n={};allPlayers().forEach(p=>{s[p.id]=(res[p.id]&&res[p.id].total)||0;n[p.id]=p.name});return{s,n}}
+async function advance(rk){
+  if(busy("adv"+rk,2500))return;const t=roundTotals();
+  await roomTx(d=>{if(RK(d)!==rk||d.phase!=="scoring")return null;
+    const history=[...(d.history||[]),{l:d.letter,s:t.s,n:t.n}];
+    if(d.settings.rounds&&d.round>=d.settings.rounds)return{phase:"ended",history};
+    const used=[...(d.used||[])],l=pickLetter(used);used.push(l);
+    return{phase:"playing",round:d.round+1,letter:l,used,history,roundEnd:d.settings.time?Date.now()+d.settings.time*1000:0,finisher:null,cdEnd:0}});
+}
+async function endGameNow(){
+  const rk=RK(),t=roundTotals();closeSheet();
+  await roomTx(d=>(RK(d)===rk&&d.phase==="scoring")?{phase:"ended",history:[...(d.history||[]),{l:d.letter,s:t.s,n:t.n}]}:null);
+}
+async function newGame(){
+  if(busy("new"))return;
+  await roomTx(d=>d.phase==="ended"?{phase:"waiting",game:(d.game||1)+1,round:0,letter:"",history:[],used:[],finisher:null,cdEnd:0,roundEnd:0}:null);
+}
+
+/* ===== מה שאני כותב: נשמר אוטומטית, בלי צורך ללחוץ "+" ===== */
+function myAnswers(){const a={};cats().forEach(c=>{const seen=new Set();a[c.key]=(S.my.fields[c.key]||[]).map(norm).filter(w=>{const k=key(w);if(!k||seen.has(k))return false;seen.add(k);return true})});return a}
+function scheduleSync(){S.dirty=true;clearTimeout(S.syncT);S.syncT=setTimeout(flushSync,500)}
+async function flushSync(){clearTimeout(S.syncT);if(!S.dirty||!S.room||!S.my.rk)return;S.dirty=false;await updatePlayer(S.myId,{answers:myAnswers(),ansRK:S.my.rk})}
+function myValidCount(){const L=S.room.letter;return cats().filter(c=>(S.my.fields[c.key]||[]).some(v=>checkWord(c.key,key(v),L).ok)).length}
+
+/* ===== תגובה לשינויים בחדר ===== */
+function onRoom(d){
+  S.room=d;S.host=d.host===S.myId;const rk=RK(d);
+  const newPhase=S.lastPhase!==d.phase||S.lastRK!==rk;
+  if(d.phase==="waiting"){if(newPhase){show("room");renderRoomAll()}else renderRoomLive()}
+  else if(d.phase==="playing"||d.phase==="countdown"){
+    const fresh=S.my.rk!==rk;
+    if(fresh)startLocalRound(rk);
+    if(fresh||!(S.lastPhase==="playing"||S.lastPhase==="countdown")){show("game");renderGameShell();renderBoard();window.scrollTo(0,0)}
+    updatePlayUI();
+  }
+  else if(d.phase==="scoring"){if(newPhase){flushSync();clearBot();show("game");renderGameShell();window.scrollTo(0,0)}renderScore()}
+  else if(d.phase==="ended"){if(newPhase){clearBot();show("end")}renderEnd()}
+  S.lastPhase=d.phase;S.lastRK=rk;
+  renderReq();tick();
+}
+function onPlayers(){
+  const R=S.room;if(!R)return;
+  if(R.phase==="waiting")renderRoomLive();
+  else if(R.phase==="playing"||R.phase==="countdown")updatePlayUI();
+  else if(R.phase==="scoring")renderScore();
+  else if(R.phase==="ended")renderEnd();
+  /* יוצר החדר יצא? התפקיד עובר לשחקן שהצטרף ראשון */
+  if(!isBot()&&R.host&&Object.keys(S.players).length&&!S.players[R.host]){const first=humans()[0];if(first&&first.id===S.myId){const old=R.host;roomTx(d=>d.host===old?{host:S.myId}:null).then(ok=>{if(ok)toast("את/ה עכשיו יוצר/ת החדר")})}}
+}
+function onProps(){if(S.room&&S.room.phase==="scoring")renderScore()}
+function startLocalRound(rk){
+  S.my={rk,fields:{}};cats().forEach(c=>S.my.fields[c.key]=[""]);S.dirty=false;S.hostReadyAt=0;
+  if(isBot()&&S.players.bot){S.players.bot.answers={};S.players.bot.ansRK=rk;runBot()}
+}
+
+/* ===== שעון: בודק כל רבע שנייה זמן, ספירה לאחור ומעבר שלב ===== */
+function tick(){
+  const R=S.room;if(!R)return;const now=Date.now(),rk=RK(R);
+  const live=R.phase==="playing"||R.phase==="countdown";
+  if(live){
+    if(R.roundEnd){const left=Math.max(0,Math.ceil((R.roundEnd-now)/1000));$("timer").textContent=fmt(left);$("timer").classList.toggle("low",left<=15)}
+    if(R.phase==="countdown"){
+      $("cd-bar").classList.remove("hidden");
+      $("cd-sec").textContent=Math.max(0,Math.ceil((R.cdEnd-now)/1000));
+      $("cd-name").textContent=(R.finisher&&R.finisher.name)||"";
+      const mine=R.finisher&&R.finisher.id===S.myId,used=(R.cancels||{})[S.myId]===rk;
+      /* כפתור הביטול מופיע רק אחרי שנייה (כדי שלחיצה כפולה לא תפגע בו) ונעלם רגע לפני הסוף */
+      const canCancel=mine&&!used&&now>R.cdEnd-STOP_SECONDS*1000+1000&&now<R.cdEnd-400;
+      $("cd-cancel").classList.toggle("hidden",!canCancel);if(!canCancel)stopHold();
+      $("cd-note").textContent=mine&&used?"את הביטול כבר ניצלת בסיבוב הזה":"";
+    }else $("cd-bar").classList.add("hidden");
+    if((R.roundEnd&&now>=R.roundEnd)||(R.phase==="countdown"&&now>=R.cdEnd)||allDone())endRound(rk);
+  }else $("cd-bar").classList.add("hidden");
+  if(R.phase==="scoring"){updateSkip(now);if(allReady())advance(rk)}
+}
+
+/* ===== ציור מסכים ===== */
+function canEdit(){return!!S.room&&S.room.phase==="waiting"&&(isBot()||S.host)}
+function renderRoomAll(){
+  const R=S.room;
+  if(canEdit()&&!isBot())S.settings=clone(R.settings);
+  $("room-title").textContent=isBot()?"משחק נגד הבוט":"חדר המתנה";
+  $("room-code-box").classList.toggle("hidden",isBot());
+  $("players-box").classList.toggle("hidden",isBot());
+  $("room-bot-box").textContent=isBot()?("יריב: "+(S.players.bot?S.players.bot.name:"")):"";
+  $("display-code").textContent=S.code||"----";
+  renderSettings();renderRoomLive();
+}
+function renderRoomLive(){
+  const R=S.room;if(!R)return;
+  const ps=humans();$("wait-count").textContent=ps.length;
+  $("wait-list").innerHTML=ps.map(p=>`<li class="player"><span class="avatar">${esc((p.name||"?").charAt(0))}</span><span class="grow">${esc(p.name)}${p.id===S.myId?" (את/ה)":""}</span>${p.id===R.host?'<span class="tag">👑 יוצר/ת החדר</span>':""}</li>`).join("");
+  if(!canEdit())renderSettings();
+  $("settings-who").textContent=canEdit()?"את/ה בוחר/ת":"יוצר/ת החדר בוחר/ת";
+  $("btn-start").classList.toggle("hidden",!canEdit());
+  const h=S.players[R.host];$("start-note").classList.toggle("hidden",canEdit());
+  $("start-note").textContent="מחכים ש"+(h?h.name:"יוצר/ת החדר")+" יתחיל/תתחיל…";
+}
+function renderSettings(){
+  const ed=canEdit(),s=ed?S.settings:((S.room&&S.room.settings)||S.settings),dis=ed?"":"disabled";
+  const seg=(name,opts,val)=>`<div class="seg" data-set="${name}" role="group">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===val}" ${dis}>${l}</button>`).join("")}</div>`;
+  const customs=s.cats.filter(c=>c.custom);
+  $("settings").innerHTML=`
+  <div><div class="label">כמה סיבובים?</div>${seg("rounds",[[3,"3"],[5,"5"],[7,"7"],[10,"10"],[0,"ללא הגבלה"]],s.rounds)}</div>
+  <div><div class="label">כמה מילים מותר בכל קטגוריה?</div>${seg("words",[[2,"2"],[3,"3"],[0,"ללא הגבלה"]],s.words)}</div>
+  <div><div class="label">זמן לכל סיבוב</div>${seg("time",[[60,"דקה"],[120,"2 דק׳"],[180,"3 דק׳"],[300,"5 דק׳"],[0,"בלי שעון"]],s.time)}</div>
+  <div><div class="label">קטגוריות (${s.cats.length}) · כדי ללחוץ "סיימתי" צריך ${Math.max(1,Math.ceil(s.cats.length*0.7))} תקינות</div>
+    <div class="chips">${BASE_CATS.map(b=>{const on=s.cats.some(c=>c.key===b.key);return`<button type="button" class="cat-chip" data-cat-toggle="${b.key}" aria-pressed="${on}" ${dis}>${on?"✓ ":""}${b.label}</button>`}).join("")}
+    ${customs.map(c=>`<span class="cat-chip" aria-pressed="true">${esc(c.label)}${ed?`<button type="button" class="x" data-cat-del="${esc(c.key)}" aria-label="הסר ${esc(c.label)}">✕</button>`:""}</span>`).join("")}
+    <span class="cat-chip fixed">ניקוד (תמיד)</span></div>
+    ${ed&&customs.length<MAX_CUSTOM?`<div class="row" style="margin-top:10px"><input id="input-new-cat" class="input grow" maxlength="20" placeholder="קטגוריה חדשה, למשל: סוגי כלבים" enterkeyhint="done"><button type="button" id="btn-add-cat" class="btn btn-blue btn-auto">הוסף</button></div><p class="small muted" style="margin-top:6px">אפשר להוסיף עד ${MAX_CUSTOM} קטגוריות משלכם (נשארו ${MAX_CUSTOM-customs.length})</p>`:""}
+  </div>`;
+}
+function changeSettings(fn){
+  const s=clone(S.settings);if(fn(s)===false)return;
+  const base=BASE_CATS.filter(b=>s.cats.some(c=>c.key===b.key)).map(b=>({key:b.key,label:b.label}));
+  s.cats=[...base,...s.cats.filter(c=>c.custom)];
+  S.settings=s;LS.set("eretz_settings_v3",s);renderSettings();
+  if(isBot()){S.room.settings=clone(s)}else{clearTimeout(S.setT);S.setT=setTimeout(()=>roomRef().update({settings:S.settings}).catch(()=>toast("ההגדרות לא נשמרו")),300)}
+}
+function addCustomCat(){
+  const inp=$("input-new-cat");if(!inp)return;const label=norm(inp.value).slice(0,20);
+  if(!label)return toast("כתבו שם לקטגוריה");
+  if(S.settings.cats.some(c=>key(c.label)===key(label))||BASE_CATS.some(c=>key(c.label)===key(label)))return toast("כבר יש קטגוריה כזו");
+  if(S.settings.cats.filter(c=>c.custom).length>=MAX_CUSTOM)return toast("אפשר עד "+MAX_CUSTOM+" קטגוריות משלכם");
+  changeSettings(s=>{s.cats.push({key:"x"+Date.now().toString(36),label,custom:true})});
+}
+function renderGameShell(){
+  const R=S.room;const scoring=R.phase==="scoring";
+  $("round-letter").textContent=R.letter;
+  $("round-label").textContent="סיבוב "+R.round+(R.settings.rounds?"/"+R.settings.rounds:"");
+  $("timer").classList.toggle("hidden",!R.roundEnd||scoring);
+  $("play-area").classList.toggle("hidden",scoring);$("score-area").classList.toggle("hidden",!scoring);
+  $("valid-line").classList.toggle("hidden",scoring);
+}
+/* שדות הכתיבה נבנים רק בתחילת סיבוב – כך המקלדת לא נסגרת כשחברים מוסיפים מילים */
+function catCardInner(c){
+  const L=S.room.letter,lim=S.room.settings.words,f=S.my.fields[c.key]||[""];
+  return `<div class="row between"><span class="cat-label">${esc(c.label)}</span><span class="hint" data-hint="${esc(c.key)}"></span></div>
+  <div class="fields" style="margin-top:8px">${f.map((v,i)=>`<div class="row"><input class="input grow" data-in="${esc(c.key)}" data-i="${i}" value="${esc(v)}" aria-label="${esc(c.label)}${i?" – מילה "+(i+1):""}" placeholder="${esc(c.label)} באות ${esc(L)}…" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="30">${i>0?`<button type="button" class="icon-btn" data-act="rm" data-cat="${esc(c.key)}" data-i="${i}" aria-label="הסר מילה">✕</button>`:""}</div>`).join("")}</div>
+  ${!lim||f.length<lim?`<button type="button" class="add-btn" data-act="add" data-cat="${esc(c.key)}">+ עוד מילה${lim?" (עד "+lim+")":""}</button>`:""}`;
+}
+function renderBoard(){$("board").innerHTML=cats().map(c=>`<div class="card" data-card="${esc(c.key)}">${catCardInner(c)}</div>`).join("");cats().forEach(c=>updateCat(c.key))}
+function renderCat(k){const c=cats().find(x=>x.key===k);const el=document.querySelector(`[data-card="${CSS.escape(k)}"]`);if(c&&el){el.innerHTML=catCardInner(c);updateCat(k)}}
+function updateCat(k){
+  const L=S.room.letter;let hint="";const seen=new Set();
+  document.querySelectorAll(`#board input[data-in="${CSS.escape(k)}"]`).forEach(el=>{
+    const kk=key(el.value);let cls="";
+    if(kk){const r=checkWord(k,kk,L);if(seen.has(kk)){cls="bad";hint=hint||"מילה כפולה"}else if(r.ok)cls="ok";else{cls="bad";hint=hint||r.why}seen.add(kk)}
+    el.classList.toggle("ok",cls==="ok");el.classList.toggle("bad",cls==="bad");
+  });
+  const h=document.querySelector(`[data-hint="${CSS.escape(k)}"]`);if(h)h.textContent=hint;
+}
+function updatePlayUI(){
+  const R=S.room;if(!R)return;const rk=RK(R),me=S.players[S.myId]||{};
+  const n=myValidCount(),need=minNeed(),N=cats().length;
+  $("valid-line").textContent=`תקינות ${n}/${N} (צריך ${need})`;
+  const fb=$("btn-finish");fb.disabled=!(R.phase==="playing"&&n>=need);
+  fb.textContent=R.phase==="countdown"?"⏳ הסיבוב נעצר…":(n>=need?"סיימתי! 🏁":`סיימתי! 🏁 (חסרות עוד ${need-n})`);
+  const done=me.doneRK===rk;
+  $("btn-done").classList.toggle("hidden",n>=need&&!done);
+  $("btn-done").textContent=done?"✍️ חזרתי לכתוב":"🤷 אין לי עוד – אפשר לסיים בלעדיי";
+  const hs=humans(),notDone=hs.filter(p=>p.doneRK!==rk).map(p=>p.name);
+  $("play-status").textContent=hs.length>1?(done&&notDone.length?"מחכים ל: "+notDone.join(", "):(hs.length-notDone.length?`${hs.length-notDone.length} מתוך ${hs.length} אמרו "אין לי עוד"`:"")):"";
+  renderTotals();
+}
+function propText(p){const c=catLabel(p.cat),o=pName(p.pid);
+  if(p.type==="reject")return`לפסול את „${p.word}” (${c}, של ${o})`;
+  if(p.type==="accept")return`לאשר את „${p.word}” (${c}, של ${o})`;
+  if(p.type==="merge")return`ש„${p.word}” ו„${p.word2}” הן אותה תשובה (${c})`;
+  return`לתת ל${o} ${p.pts} נק׳ ב${c}`}
+function propHTML(p){
+  const st=propState(p),{yes,no,N}=voteCount(p),mine=(p.votes||{})[S.myId];
+  const status=st==="passed"?"✅ התקבל":st==="failed"?"❌ לא התקבל":`בעד ${yes} · נגד ${no} · צריך ${needVotes(N)}`;
+  const act=st==="open"&&mine===undefined?`<span class="row"><button type="button" class="btn-small yes" data-vote="${esc(p.id)}" data-yes="1">👍 מסכים/ה</button><button type="button" class="btn-small" data-vote="${esc(p.id)}" data-yes="0">👎 לא</button></span>`:(st==="open"?`<span class="small muted">הצבעת ${mine?"בעד":"נגד"}</span>`:"");
+  return`<div class="prop ${st}"><div>${isBot()?"✔️ תיקון: ":`<b>${esc(p.byName)}</b> מציע/ה `}${esc(propText(p))}</div><div class="row between wrapx"><span class="small muted">${status}</span>${act}</div></div>`;
+}
+const learnedDone=new Set();
+function learnFromProps(list){list.forEach(p=>{if(learnedDone.has(p.id))return;const st=propState(p);if(st==="open")return;learnedDone.add(p.id);if(st!=="passed")return;if(p.type==="reject")learn(p.cat,p.word);else if(p.type==="accept")unlearn(p.cat,p.word)})}
+function renderScore(){
+  const R=S.room;if(!R)return;const res=calc(),ps=allPlayers(),props=propsNow();learnFromProps(props);
+  $("props-box").innerHTML=props.length?`<section class="card stack"><div class="label">${isBot()?"תיקונים שעשית":"הצעות תיקון – הרוב קובע"}</div>${props.map(propHTML).join("")}</section>`:"";
+  $("score-board").innerHTML=cats().map(c=>`<section class="card"><div class="cat-label" style="margin-bottom:6px">${esc(c.label)}</div><div class="stack-s">${ps.map(p=>{const r=res[p.id].cats[c.key];
+    return`<div class="srow ${p.id===S.myId?"me":""}"><div class="sname">${esc(p.name)}</div><div class="swords">${r.words.length?r.words.map(w=>`<button type="button" class="wchip ${w.valid?"":"bad"}" data-act="word" data-pid="${esc(p.id)}" data-cat="${esc(c.key)}" data-k="${esc(w.k)}" aria-label="${esc(w.w)}${w.valid?"":" – "+esc(w.why||"לא תקין")}">${esc(w.w)}${w.merged?" ≈":""}</button>`).join(""):'<span class="muted">—</span>'}</div><button type="button" class="pts p${r.pts}" data-act="pts" data-pid="${esc(p.id)}" data-cat="${esc(c.key)}" aria-label="${r.pts} נקודות${r.manual?" (שונה ידנית)":""}">${r.pts}${r.manual?"✎":""}</button></div>`}).join("")}</div></section>`).join("")
+   +`<section class="card row between"><span class="bold">ניקוד שלך בסיבוב</span><span class="big">${(res[S.myId]&&res[S.myId].total)||0}</span></section>`;
+  renderReady();renderTotals(res);
+}
+function renderReady(){
+  const R=S.room,hs=humans(),me=S.players[S.myId],ready=isReady(me);
+  const last=R.settings.rounds&&R.round>=R.settings.rounds,pend=openPropsNeedingMyVote().length;
+  if(ready){if(!S.hostReadyAt)S.hostReadyAt=Date.now()}else S.hostReadyAt=0;
+  let h;
+  if(isBot())h=`<button id="btn-ready" type="button" class="btn btn-green">${last?"🏆 לתוצאות":"🎲 לסיבוב הבא"}</button>`;
+  else h=`<button id="btn-ready" type="button" class="btn ${ready?"btn-ghost":"btn-green"}" ${ready?"disabled":""}>${ready?"✓ אישרת – מחכים לשאר":(last?"✓ מסכים/ה לניקוד – לתוצאות":"✓ מסכים/ה לניקוד – לסיבוב הבא")}</button>
+    ${pend?`<p class="small warn center bold">יש ${pend} הצעות שעוד לא הצבעת עליהן</p>`:""}
+    <ul class="ready-list">${hs.map(p=>`<li>${isReady(p)?"✅":"⏳"} ${esc(p.name)}</li>`).join("")}</ul><div id="skip-wrap"></div>`;
+  if(S.host)h+=`<button id="btn-end-game" type="button" class="btn btn-ghost">🏁 לסיים את המשחק עכשיו</button>`;
+  $("ready-box").innerHTML=h;updateSkip(Date.now());
+}
+function updateSkip(now){
+  const w=$("skip-wrap");if(!w||!S.host||isBot())return;
+  const me=S.players[S.myId],notReady=humans().filter(p=>!isReady(p));let html="";
+  if(isReady(me)&&notReady.length&&S.hostReadyAt){const left=Math.ceil((SKIP_AFTER_MS-(now-S.hostReadyAt))/1000);
+    html=left<=0?`<button id="btn-skip" type="button" class="btn btn-ghost">⏭️ להמשיך בלי: ${esc(notReady.map(p=>p.name).join(", "))}</button>`:`<p class="small muted center">אם מישהו לא מגיב – אפשר יהיה להמשיך בלעדיו בעוד ${left} שניות</p>`}
+  if(w.dataset.h!==html){w.innerHTML=html;w.dataset.h=html}
+}
+function renderTotals(res){
+  const R=S.room;if(!R)return;const tot={};allPlayers().forEach(p=>tot[p.id]=0);
+  (R.history||[]).forEach(h=>Object.entries(h.s||{}).forEach(([id,v])=>{if(id in tot)tot[id]+=v}));
+  if(R.phase==="scoring"){res=res||calc();Object.keys(tot).forEach(id=>tot[id]+=(res[id]&&res[id].total)||0)}
+  $("total-scores").innerHTML=allPlayers().sort((a,b)=>tot[b.id]-tot[a.id]).map(p=>`<span class="tchip">${esc(p.name)}: <b>${tot[p.id]}</b></span>`).join("");
+}
+function renderEnd(){
+  const R=S.room;const tot={},names={},per={};
+  (R.history||[]).forEach(h=>Object.entries(h.s||{}).forEach(([id,v])=>{tot[id]=(tot[id]||0)+v;names[id]=(h.n&&h.n[id])||names[id]||"";(per[id]=per[id]||[]).push(h.l+" "+v)}));
+  allPlayers().forEach(p=>{names[p.id]=p.name;if(!(p.id in tot))tot[p.id]=0});
+  const ids=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]),medal=["🥇","🥈","🥉"];
+  $("end-list").innerHTML=ids.map((id,i)=>`<li class="end-row ${id===S.myId?"me":""}"><span class="medal">${medal[i]||i+1}</span><span class="grow"><b>${esc(names[id])}</b><span class="small muted block">${esc((per[id]||[]).join(" · "))}</span></span><span class="big">${tot[id]}</span></li>`).join("");
+  $("end-sub").textContent=(R.history||[]).length+" סיבובים";
+  $("btn-new-game").classList.toggle("hidden",!S.host);$("end-wait").classList.toggle("hidden",S.host);
+}
+
+/* ===== חלון תחתון לפעולות ===== */
+function sheet(title,sub,items){
+  $("sheet-title").textContent=title;$("sheet-sub").textContent=sub||"";const box=$("sheet-items");box.innerHTML="";
+  items.forEach(it=>{const b=document.createElement("button");b.type="button";b.className="btn "+(it.cls||"btn-ghost");b.textContent=it.t;b.addEventListener("click",it.f);box.appendChild(b)});
+  $("sheet").classList.remove("hidden");
+}
+function closeSheet(){$("sheet").classList.add("hidden")}
+function propose(o){
+  closeSheet();if(!S.room||S.room.phase!=="scoring")return;const rk=RK();
+  const p={type:o.type,cat:o.cat,pid:o.pid,word:o.word||"",word2:o.word2||"",pts:o.pts??-1};
+  if(propsNow().some(x=>x.type===p.type&&x.cat===p.cat&&x.pid===p.pid&&x.word===p.word&&x.word2===p.word2&&x.pts===p.pts&&propState(x)!=="failed"))return toast("כבר יש הצעה כזו");
+  putProp({id:rk+"_"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),rk,...p,by:S.myId,byName:S.myName,votes:{[S.myId]:true},at:Date.now()});
+  toast(isBot()?"התיקון בוצע":"ההצעה נשלחה להצבעה");
+}
+function openWordSheet(pid,cat,k){
+  const res=calc(),r=res[pid]&&res[pid].cats[cat];const w=r&&r.words.find(x=>x.k===k);if(!w)return;
+  const others=[...new Set(Object.entries(res).flatMap(([id,v])=>id===pid?[]:((v.cats[cat]||{}).words||[]).filter(x=>x.valid&&x.ck!==w.ck).map(x=>x.ck)))];
+  const items=[w.valid?{t:"🚫 לפסול את התשובה",f:()=>propose({type:"reject",cat,pid,word:k})}:{t:"✅ לאשר את התשובה (היא נכונה)",f:()=>propose({type:"accept",cat,pid,word:k})}];
+  if(w.valid&&others.length)items.push({t:"🔗 זו אותה תשובה כמו…",f:()=>sheet("אותה תשובה כמו…",`„${w.w}” זהה ל:`,others.map(o=>({t:o,f:()=>propose({type:"merge",cat,pid,word:k,word2:o})})))});
+  items.push({t:"✏️ לשנות ניקוד ידנית",f:()=>openScoreSheet(pid,cat)});
+  sheet(`„${w.w}”`,`${catLabel(cat)} · של ${pName(pid)}${w.why?" · "+w.why:""}`,items);
+}
+function openScoreSheet(pid,cat){
+  const r=calc()[pid];if(!r)return;const cur=r.cats[cat].pts;
+  sheet("שינוי ניקוד ידני",`${pName(pid)} · ${catLabel(cat)} · עכשיו: ${cur}`,[15,10,5,0].filter(v=>v!==cur).map(v=>({t:v+" נקודות",f:()=>propose({type:"score",cat,pid,pts:v})})));
+}
+
+/* ===== בוט ===== */
+function clearBot(){S.bt.forEach(clearTimeout);S.bt=[]}
+function runBot(){
+  clearBot();const R=S.room,bot=S.players.bot;if(!bot)return;const rk=RK(R),L=R.letter;
+  const cfg={easy:[0.5,6000,14000],medium:[0.75,4000,5000],hard:[1,2200,2000]}[S.diff];
+  const known=cats().filter(c=>BOT[L]&&BOT[L][c.key]&&BOT[L][c.key].length);
+  const count=Math.round(known.length*cfg[0]),chosen=[...known].sort(()=>Math.random()-.5).slice(0,count),ans={};
+  chosen.forEach((c,i)=>S.bt.push(setTimeout(()=>{
+    if(RK()!==rk||S.room.phase==="scoring")return;
+    const pool=BOT[L][c.key].filter(w=>!(S.disq[c.key]||[]).includes(key(w)));
+    if(pool.length){ans[c.key]=[pool[Math.floor(Math.random()*pool.length)]];updatePlayer("bot",{answers:clone(ans),ansRK:rk})}
+  },(i+1)*cfg[1])));
+  S.bt.push(setTimeout(()=>{if(RK()===rk&&S.room.phase==="playing"&&Object.keys(ans).length>=minNeed())
+    roomTx(d=>(RK(d)===rk&&d.phase==="playing")?{phase:"countdown",finisher:{id:"bot",name:bot.name},cdEnd:Date.now()+STOP_SECONDS*1000}:null)},count*cfg[1]+cfg[2]));
+}
+function openBotRoom(){
+  stopListeners();clearBot();S.mode="bot";S.code="";S.props={};S.reqs=[];renderReq();
+  const lb={easy:"קל",medium:"בינוני",hard:"קשה"};
+  S.players={[S.myId]:mkPlayer(S.myId,S.myName),bot:{...mkPlayer("bot","בוט ("+lb[S.diff]+")",true),joinedAt:Date.now()+1}};
+  S.room={host:S.myId,game:1,phase:"waiting",round:0,letter:"",used:[],history:[],settings:clone(S.settings),roundEnd:0,finisher:null,cdEnd:0,cancels:{},disq:{}};
+  S.lastPhase="";S.lastRK="";S.my={rk:"",fields:{}};onRoom(S.room);
+}
+
+/* ===== אונליין: Firebase ===== */
+/* ===== הדבק כאן את ההגדרות מ-Firebase (Project settings > Your apps > Web app) ===== */
+const FIREBASE_CONFIG={apiKey:"PASTE_API_KEY",authDomain:"PASTE",projectId:"PASTE",appId:"PASTE"};
+/* ================================================================================== */
+let DB=null;
+async function initFirebase(){
+  if(window.__TEST_DB__)return window.__TEST_DB__;            /* לבדיקות בלבד */
+  if(FIREBASE_CONFIG.apiKey.startsWith("PASTE"))return null;
+  const B="https://www.gstatic.com/firebasejs/10.12.2/";
+  const {initializeApp}=await import(B+"firebase-app.js");
+  const {getAuth,signInAnonymously}=await import(B+"firebase-auth.js");
+  const F=await import(B+"firebase-firestore.js");
+  const app=initializeApp(FIREBASE_CONFIG);
+  await signInAnonymously(getAuth(app));
+  const fs=F.getFirestore(app);
+  const flat=(o,p="",out={})=>{for(const k in o){const v=o[k],kk=p?p+"."+k:k;if(isObj(v)&&Object.keys(v).length)flat(v,kk,out);else out[kk]=v}return out};
+  const snap=s=>({exists:s.exists(),data:()=>s.data()});
+  const ref=path=>F.doc(fs,...path.split("/"));
+  return{
+    doc:path=>{const r=ref(path);return{get:async()=>snap(await F.getDoc(r)),set:d=>F.setDoc(r,d),update:p=>F.updateDoc(r,flat(p)),delete:()=>F.deleteDoc(r),onSnapshot:(cb,er)=>F.onSnapshot(r,x=>cb(snap(x)),er)}},
+    collection:path=>{const c=F.collection(fs,...path.split("/"));const q=s=>({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))});return{get:async()=>q(await F.getDocs(c)),onSnapshot:(cb,er)=>F.onSnapshot(c,s=>cb(q(s)),er)}},
+    tx:(path,fn)=>{const r=ref(path);return F.runTransaction(fs,async t=>{const s=await t.get(r);if(!s.exists())return false;const p=fn(s.data());if(!p)return false;t.update(r,flat(p));return true})}
+  };
+}
+function stopListeners(){S.unsubs.forEach(u=>{try{u()}catch(e){}});S.unsubs=[]}
+function needDB(){if(DB)return true;toast(FIREBASE_CONFIG.apiKey.startsWith("PASTE")?"המשחק עם חברים עוד לא מחובר לשרת (חסרות הגדרות Firebase בקוד)":"אין חיבור לשרת כרגע – נסו שוב בעוד רגע");return false}
+async function createRoom(){
+  if(!needDB()||busy("create",8000))return;
+  try{await createRoomInner()}finally{S.busy.create=0}
+}
+async function createRoomInner(){
+  let code="";try{for(let i=0;i<8;i++){code=String(1000+Math.floor(Math.random()*9000));if(!(await DB.doc("rooms/"+code).get()).exists)break}}catch(e){return toast("אין חיבור לשרת – בדקו את הגדרות Firebase")}
+  S.code=code;S.mode="mp";
+  try{await roomRef().set({host:S.myId,game:1,phase:"waiting",round:0,letter:"",used:[],history:[],settings:clone(S.settings),roundEnd:0,finisher:null,cdEnd:0,cancels:{},disq:{},createdAt:Date.now()});
+    await playerRef(S.myId).set(mkPlayer(S.myId,S.myName))}
+  catch(e){S.mode="bot";return toast("לא הצלחתי לפתוח חדר – בדקו את ההרשאות (Rules) ב-Firebase")}
+  enterRoom();
+}
+function lobbyMsg(t){$("lobby-err").textContent=t;$("lobby-err").classList.toggle("hidden",!t)}
+function nameTaken(){stopListeners();S.mode="bot";$("name-err").textContent=`השם „${S.myName}” כבר תפוס בחדר – בחר/י שם אחר`;$("name-err").classList.remove("hidden");lobbyMsg("");show("name");$("input-name").focus()}
+async function joinRoom(){
+  if(!needDB()||busy("join",8000))return;
+  try{await joinRoomInner()}finally{S.busy.join=0}
+}
+async function joinRoomInner(){
+  const code=$("input-room-code").value.replace(/\D/g,"");if(code.length!==4)return toast("הקוד הוא 4 ספרות");
+  S.code=code;
+  try{
+    const r=await roomRef().get();if(!r.exists)return toast("לא מצאתי חדר עם הקוד הזה");
+    if((await playerRef(S.myId).get()).exists){S.mode="mp";lobbyMsg("");return enterRoom()}
+    const ps=await DB.collection("rooms/"+code+"/players").get();
+    if(ps.docs.some(d=>key(d.data().name)===key(S.myName)))return nameTaken();
+    await DB.doc("rooms/"+code+"/requests/"+S.myId).set({id:S.myId,name:S.myName,status:"pending",at:Date.now()});
+    S.mode="mp";lobbyMsg("הבקשה נשלחה. מחכים שיוצר/ת החדר יאשר/תאשר…");waitApproval();
+  }catch(e){S.mode="bot";toast("ההצטרפות נכשלה – בדקו חיבור לאינטרנט")}
+}
+function waitApproval(){
+  stopListeners();let done=false;
+  S.unsubs.push(DB.doc("rooms/"+S.code+"/requests/"+S.myId).onSnapshot(d=>{
+    if(done||!d.exists)return;const x=d.data();
+    if(x.status==="ok"){done=true;lobbyMsg("");enterRoom()}
+    else if(x.status==="no"){done=true;stopListeners();S.mode="bot";lobbyMsg("יוצר/ת החדר לא אישר/ה את הבקשה.")}
+    else if(x.status==="taken"){done=true;nameTaken()}
+  },()=>{}));
+}
+function enterRoom(){
+  stopListeners();S.players={};S.props={};S.room=null;S.lastPhase="";S.lastRK="";S.my={rk:"",fields:{}};
+  const base="rooms/"+S.code;
+  S.unsubs=[
+    roomRef().onSnapshot(r=>{if(r.exists)onRoom(r.data());else{toast("החדר נסגר");leaveRoom()}},()=>toast("החיבור לחדר נותק")),
+    DB.collection(base+"/players").onSnapshot(q=>{const m={};q.docs.forEach(d=>{const x=d.data();if(x&&x.id)m[x.id]=x});const was=!!S.players[S.myId];S.players=m;
+      if(was&&!m[S.myId]){toast("יצאת מהחדר");leaveRoom();return}onPlayers()},()=>{}),
+    DB.collection(base+"/props").onSnapshot(q=>{const m={};q.docs.forEach(d=>{const x=d.data();if(x&&x.id)m[x.id]=x});S.props=m;onProps()},()=>{}),
+    DB.collection(base+"/requests").onSnapshot(q=>{S.reqs=q.docs.map(d=>d.data()).filter(x=>x&&x.status==="pending");renderReq()},()=>{})
+  ];
+}
+function renderReq(){
+  const b=$("req-box"),r=(S.host&&!isBot())?(S.reqs||[]):[];
+  b.classList.toggle("hidden",!r.length);
+  b.innerHTML=r.map(x=>`<div class="req"><span>${esc(x.name)} רוצה להצטרף</span><span class="row"><button type="button" class="btn-small yes" data-ok="${esc(x.id)}">אשר</button><button type="button" class="btn-small" data-no="${esc(x.id)}">דחה</button></span></div>`).join("");
+}
+async function leaveRoom(){
+  const wasMp=!isBot()&&S.code;stopListeners();clearBot();closeSheet();
+  if(wasMp&&DB){try{await playerRef(S.myId).delete()}catch(e){}}
+  S.mode="bot";S.code="";S.room=null;S.players={};S.props={};S.reqs=[];S.host=false;S.lastPhase="";renderReq();
+  $("cd-bar").classList.add("hidden");lobbyMsg("");show("lobby");
+}
+
+/* ===== אירועים ===== */
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("eretz_theme",t)}catch(e){}
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="light"?"#eef2f7":"#0f172a");
+  document.querySelectorAll("[data-theme-pick]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themePick===t)))}
+$("theme-group").addEventListener("click",e=>{const b=e.target.closest("[data-theme-pick]");if(b)applyTheme(b.dataset.themePick)});
+const enter=()=>{const n=norm($("input-name").value).slice(0,15);if(!n){$("name-err").textContent="צריך לכתוב שם (לפחות אות אחת).";$("name-err").classList.remove("hidden");return}
+  $("name-err").classList.add("hidden");S.myName=n;try{localStorage.setItem("eretz_name",n)}catch(e){}$("hello-name").textContent=n;show("lobby")};
+$("btn-enter").addEventListener("click",enter);
+$("input-name").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
+$("btn-change-name").addEventListener("click",()=>show("name"));
+$("diff-group").addEventListener("click",e=>{const b=e.target.closest("[data-diff]");if(!b)return;S.diff=b.dataset.diff;document.querySelectorAll("[data-diff]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
+$("btn-start-bot").addEventListener("click",openBotRoom);
+$("btn-create-room").addEventListener("click",createRoom);
+$("btn-join-room").addEventListener("click",joinRoom);
+$("input-room-code").addEventListener("keydown",e=>{if(e.key==="Enter")joinRoom()});
+$("btn-leave-room").addEventListener("click",leaveRoom);
+$("btn-start").addEventListener("click",startGame);
+$("btn-invite").addEventListener("click",()=>{
+  const u=new URL(location.href);u.hash="";u.search="";u.searchParams.set("room",S.code);const t=`בואו לשחק ארץ עיר! קוד חדר: ${S.code}\n${u.toString()}`;
+  if(navigator.share){navigator.share({text:t}).catch(()=>{});return}
+  try{navigator.clipboard.writeText(t).then(()=>toast("ההזמנה הועתקה – הדביקו בוואטסאפ"),()=>toast("קוד החדר: "+S.code))}catch(e){toast("קוד החדר: "+S.code)}
+});
+$("settings").addEventListener("click",e=>{
+  if(!canEdit())return;
+  const sb=e.target.closest(".seg[data-set] button");
+  if(sb){const name=sb.parentElement.dataset.set,v=Number(sb.dataset.v);changeSettings(s=>{s[name]=v});return}
+  const tg=e.target.closest("[data-cat-toggle]");
+  if(tg){const k=tg.dataset.catToggle;changeSettings(s=>{const on=s.cats.some(c=>c.key===k);if(on){if(s.cats.length<=MIN_CATS){toast("צריך לפחות "+MIN_CATS+" קטגוריות");return false}s.cats=s.cats.filter(c=>c.key!==k)}else s.cats.push({key:k,label:""})});return}
+  const del=e.target.closest("[data-cat-del]");
+  if(del){const k=del.dataset.catDel;changeSettings(s=>{if(s.cats.length<=MIN_CATS){toast("צריך לפחות "+MIN_CATS+" קטגוריות");return false}s.cats=s.cats.filter(c=>c.key!==k)});return}
+  if(e.target.closest("#btn-add-cat"))addCustomCat();
+});
+$("settings").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="input-new-cat"){e.preventDefault();addCustomCat()}});
+$("board").addEventListener("input",e=>{const el=e.target;if(!el.dataset||!el.dataset.in)return;const c=el.dataset.in,i=Number(el.dataset.i);if(!S.my.fields[c])return;S.my.fields[c][i]=el.value;updateCat(c);updatePlayUI();scheduleSync()});
+$("board").addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.dataset||!e.target.dataset.in)return;e.preventDefault();
+  const list=[...document.querySelectorAll("#board input[data-in]")],next=list[list.indexOf(e.target)+1];if(next){next.focus();next.scrollIntoView({block:"center",behavior:"smooth"})}else e.target.blur()});
+$("board").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const c=b.dataset.cat;if(!S.my.fields[c])return;
+  if(b.dataset.act==="add"){const lim=S.room.settings.words;if(lim&&S.my.fields[c].length>=lim)return;S.my.fields[c].push("");renderCat(c);const ins=document.querySelectorAll(`#board input[data-in="${CSS.escape(c)}"]`);ins[ins.length-1].focus()}
+  else if(b.dataset.act==="rm"){S.my.fields[c].splice(Number(b.dataset.i),1);renderCat(c);updatePlayUI();scheduleSync()}});
+$("btn-finish").addEventListener("click",finish);
+$("btn-done").addEventListener("click",async()=>{const rk=RK(),me=S.players[S.myId];if(!me)return;await flushSync();updatePlayer(S.myId,{doneRK:me.doneRK===rk?"":rk})});
+$("btn-exit").addEventListener("click",()=>sheet("לצאת מהמשחק?",isBot()?"":"החברים ימשיכו בלעדייך.",[{t:"כן, לצאת",cls:"btn-rose",f:leaveRoom}]));
+$("btn-end-exit").addEventListener("click",leaveRoom);
+$("btn-new-game").addEventListener("click",newGame);
+/* לחיצה ארוכה לביטול עצירה */
+let holdT=null;const hb=$("cd-cancel");
+function stopHold(){clearTimeout(holdT);holdT=null;hb.classList.remove("holding")}
+function startHold(e){if(e)e.preventDefault();if(holdT)return;hb.classList.add("holding");holdT=setTimeout(()=>{stopHold();cancelStop()},HOLD_MS)}
+hb.addEventListener("pointerdown",startHold);["pointerup","pointerleave","pointercancel"].forEach(t=>hb.addEventListener(t,stopHold));
+hb.addEventListener("contextmenu",e=>e.preventDefault());
+hb.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat)startHold(e)});hb.addEventListener("keyup",stopHold);
+$("score-area").addEventListener("click",e=>{
+  const v=e.target.closest("[data-vote]");if(v){voteProp(v.dataset.vote,v.dataset.yes==="1");return}
+  const w=e.target.closest("[data-act='word']");if(w){openWordSheet(w.dataset.pid,w.dataset.cat,w.dataset.k);return}
+  const p=e.target.closest("[data-act='pts']");if(p){openScoreSheet(p.dataset.pid,p.dataset.cat);return}
+  if(e.target.closest("#btn-ready")){const n=openPropsNeedingMyVote().length;if(n)return toast("קודם הצביעו על ההצעות הפתוחות");updatePlayer(S.myId,{readyRK:RK(),readyN:propsNow().length});return}
+  if(e.target.closest("#btn-skip")){advance(RK());return}
+  if(e.target.closest("#btn-end-game"))sheet("לסיים את המשחק עכשיו?","הניקוד של הסיבוב הזה ייכנס לסיכום.",[{t:"כן, לסיים",cls:"btn-rose",f:endGameNow}]);
+});
+$("sheet-cancel").addEventListener("click",closeSheet);
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
+$("req-box").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const id=b.dataset.ok||b.dataset.no;const x=(S.reqs||[]).find(q=>q.id===id);if(!x)return;
+  const ref=DB.doc("rooms/"+S.code+"/requests/"+id);
+  try{if(b.dataset.ok){if(humans().some(p=>key(p.name)===key(x.name))){await ref.update({status:"taken"});return toast(`השם „${x.name}” כבר תפוס`)}
+      await playerRef(id).set(mkPlayer(id,x.name));await ref.update({status:"ok"})}
+    else await ref.update({status:"no"})}catch(err){toast("הפעולה נכשלה")}
+});
+const closeM=()=>$("modal-learned").classList.add("hidden");
+function renderLearned(){const items=BASE_CATS.flatMap(c=>(S.disq[c.key]||[]).map(w=>`<div class="row between tchip"><span><b>${esc(c.label)}:</b> ${esc(w)}</span><button type="button" class="btn-small" data-unlearn="${esc(c.key)}" data-w="${esc(w)}" aria-label="הסר את ${esc(w)} מהרשימה">✕</button></div>`));
+  $("learned-list").innerHTML=items.length?items.join(""):`<p class="muted center">אין מילים פסולות</p>`}
+$("btn-open-learned").addEventListener("click",()=>{renderLearned();$("modal-learned").classList.remove("hidden")});
+$("learned-list").addEventListener("click",e=>{const b=e.target.closest("[data-unlearn]");if(b){unlearn(b.dataset.unlearn,b.dataset.w);renderLearned()}});
+$("btn-close-learned").addEventListener("click",closeM);$("btn-close-learned-2").addEventListener("click",closeM);
+$("btn-clear-learned").addEventListener("click",()=>{S.disq={};saveDisq();badge();closeM();toast("הרשימה אופסה")});
+
+/* ===== הפעלה ===== */
+(async()=>{
+  try{let d=window.__TEST_ID__||localStorage.getItem("eretz_dev");if(!d){d="d"+Math.random().toString(36).slice(2,10);localStorage.setItem("eretz_dev",d)}S.myId=d}catch(e){S.myId="d"+Math.random().toString(36).slice(2,10)}
+  try{const n=localStorage.getItem("eretz_name");if(n)$("input-name").value=n}catch(e){}
+  applyTheme(document.documentElement.getAttribute("data-theme")||"dark");
+  const rp=new URLSearchParams(location.search).get("room");if(rp)$("input-room-code").value=rp.replace(/\D/g,"").slice(0,4);
+  badge();setInterval(tick,250);
+  try{DB=await initFirebase()}catch(e){DB=null}
+  $("conn-badge").textContent=DB?"🟢 מחובר":(FIREBASE_CONFIG.apiKey.startsWith("PASTE")?"⚪ עוד לא מחובר לשרת":"🔴 אין חיבור לשרת");
+})();
+})();
+</script>
+</body>
+</html>
