@@ -127,6 +127,15 @@ button:disabled{cursor:not-allowed}
 .req-box>*+*{margin-top:8px}
 .req{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:2px solid var(--amber);border-radius:16px;padding:8px 12px;box-shadow:var(--shadow);font-weight:800}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:70;background:var(--card);color:var(--text);border:2px solid var(--amber);font-weight:800;font-size:16px;padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);max-width:calc(100% - 24px);text-align:center}
+/* ===== 10 שניות אחרונות: אורות אדומים מהבהבים בשולי המסך + טיימר קבוע ===== */
+.alarm{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);z-index:38;pointer-events:none;box-shadow:inset 0 0 60px 20px rgba(239,68,68,.9),inset 0 0 150px 46px rgba(185,28,28,.5);animation:alarmflash .55s ease-in-out infinite alternate}
+@keyframes alarmflash{from{opacity:.2}to{opacity:1}}
+.edge-timer{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translate(-50%,var(--vvt,0px));z-index:41;min-width:64px;text-align:center;padding:2px 18px;border-radius:999px;background:#be123c;color:#fde68a;border:2px solid #fcd34d;font-size:34px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;box-shadow:0 10px 26px -8px rgba(0,0,0,.7);pointer-events:none}
+.cd-bar{transform:translateY(var(--vvt,0px))}
+/* ===== חלון הצבעה קופץ ===== */
+.vote-bg{z-index:65;background:rgba(0,0,0,.72)}
+.vote-card{max-width:28rem;width:100%;border:2px solid var(--amber)}
+.vote-text{font-size:20px;font-weight:800;line-height:1.45}
 </style>
 </head>
 <body>
@@ -285,6 +294,16 @@ button:disabled{cursor:not-allowed}
     <p id="sheet-sub" class="muted small"></p>
     <div id="sheet-items" class="stack-s"></div>
     <button id="sheet-cancel" class="btn btn-ghost" type="button">ביטול</button>
+  </div>
+</div>
+<div id="alarm" class="alarm hidden" aria-hidden="true"></div>
+<div id="edge-timer" class="edge-timer hidden" role="timer" aria-live="off"></div>
+<div id="vote-modal" class="hidden modal-bg vote-bg" role="dialog" aria-modal="true" aria-labelledby="vote-title">
+  <div class="card stack vote-card">
+    <div class="label" id="vote-title">🗳️ הצבעה</div>
+    <div id="vote-body" class="vote-text"></div>
+    <div id="vote-status" class="small muted"></div>
+    <div class="row"><button id="vote-yes" class="btn btn-green grow" type="button">👍 מסכים/ה</button><button id="vote-no" class="btn btn-ghost grow" type="button">👎 לא</button></div>
   </div>
 </div>
 <div id="req-box" class="hidden req-box"></div>
@@ -510,12 +529,37 @@ function startLocalRound(rk){
   if(isBot()&&S.players.bot){S.players.bot.answers={};S.players.bot.ansRK=rk;runBot()}
 }
 
+/* ===== אורות אדומים בשולי המסך וטיימר קבוע (גם כשהמקלדת פתוחה) ===== */
+function setAlarm(on,edge){
+  $("alarm").classList.toggle("hidden",!on);
+  const e=$("edge-timer");e.classList.toggle("hidden",!edge);if(edge)e.textContent=edge;
+}
+function syncVV(){const v=window.visualViewport;const r=document.documentElement.style;
+  r.setProperty("--vvt",(v?Math.max(0,v.offsetTop):0)+"px");r.setProperty("--vvh",(v?v.height:window.innerHeight)+"px")}
+if(window.visualViewport){visualViewport.addEventListener("resize",syncVV);visualViewport.addEventListener("scroll",syncVV)}
+addEventListener("resize",syncVV);syncVV();
+
+/* ===== חלון הצבעה קופץ: לכל מי שעוד לא הצביע, בכל מקום במסך ===== */
+function hideVoteModal(){const m=$("vote-modal");if(!m.classList.contains("hidden")){m.classList.add("hidden");m.dataset.id=""}}
+function renderVoteModal(){
+  const m=$("vote-modal"),R=S.room;
+  const list=(R&&R.phase==="scoring"&&!isBot())?openPropsNeedingMyVote():[];
+  if(!list.length){hideVoteModal();return}
+  const p=list[0],{yes,no,N}=voteCount(p);
+  if(m.dataset.id!==p.id){m.dataset.id=p.id;try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}}
+  $("vote-body").innerHTML=`<b>${esc(p.byName)}</b> מציע/ה ${esc(propText(p))}`;
+  $("vote-status").textContent=`בעד ${yes} · נגד ${no} · צריך ${needVotes(N)}`+(list.length>1?` · עוד ${list.length-1} ממתינות`:"");
+  m.classList.remove("hidden");
+}
+
 /* ===== שעון: בודק כל רבע שנייה זמן, ספירה לאחור ומעבר שלב ===== */
 function tick(){
   const R=S.room;if(!R)return;const now=Date.now(),rk=RK(R);
   const live=R.phase==="playing"||R.phase==="countdown";
   if(live){
-    if(R.roundEnd){const left=Math.max(0,Math.ceil((R.roundEnd-now)/1000));$("timer").textContent=fmt(left);$("timer").classList.toggle("low",left<=15)}
+    let alarm=R.phase==="countdown",edge=0;
+    if(R.roundEnd){const left=Math.max(0,Math.ceil((R.roundEnd-now)/1000));$("timer").textContent=fmt(left);$("timer").classList.toggle("low",left<=15);if(R.phase==="playing"&&left>0&&left<=STOP_SECONDS){alarm=true;edge=left}}
+    setAlarm(alarm,edge);
     if(R.phase==="countdown"){
       $("cd-bar").classList.remove("hidden");
       $("cd-sec").textContent=Math.max(0,Math.ceil((R.cdEnd-now)/1000));
@@ -527,7 +571,8 @@ function tick(){
       $("cd-note").textContent=mine&&used?"את הביטול כבר ניצלת בסיבוב הזה":"";
     }else $("cd-bar").classList.add("hidden");
     if((R.roundEnd&&now>=R.roundEnd)||(R.phase==="countdown"&&now>=R.cdEnd)||allDone())endRound(rk);
-  }else $("cd-bar").classList.add("hidden");
+  }else{$("cd-bar").classList.add("hidden");setAlarm(false,0)}
+  if(R.phase!=="scoring")hideVoteModal();
   if(R.phase==="scoring"){updateSkip(now);if(allReady())advance(rk)}
 }
 
@@ -640,7 +685,7 @@ function renderScore(){
   $("score-board").innerHTML=cats().map(c=>`<section class="card"><div class="cat-label" style="margin-bottom:6px">${esc(c.label)}</div><div class="stack-s">${ps.map(p=>{const r=res[p.id].cats[c.key];
     return`<div class="srow ${p.id===S.myId?"me":""}"><div class="sname">${esc(p.name)}</div><div class="swords">${r.words.length?r.words.map(w=>`<button type="button" class="wchip ${w.valid?"":"bad"}" data-act="word" data-pid="${esc(p.id)}" data-cat="${esc(c.key)}" data-k="${esc(w.k)}" aria-label="${esc(w.w)}${w.valid?"":" – "+esc(w.why||"לא תקין")}">${esc(w.w)}${w.merged?" ≈":""}</button>`).join(""):'<span class="muted">—</span>'}</div><button type="button" class="pts p${r.pts}" data-act="pts" data-pid="${esc(p.id)}" data-cat="${esc(c.key)}" aria-label="${r.pts} נקודות${r.manual?" (שונה ידנית)":""}">${r.pts}${r.manual?"✎":""}</button></div>`}).join("")}</div></section>`).join("")
    +`<section class="card row between"><span class="bold">ניקוד שלך בסיבוב</span><span class="big">${(res[S.myId]&&res[S.myId].total)||0}</span></section>`;
-  renderReady();renderTotals(res);
+  renderReady();renderTotals(res);renderVoteModal();
 }
 function renderReady(){
   const R=S.room,hs=humans(),me=S.players[S.myId],ready=isReady(me);
@@ -816,7 +861,7 @@ async function leaveRoom(){
   const wasMp=!isBot()&&S.code;stopListeners();clearBot();closeSheet();
   if(wasMp&&DB){try{await playerRef(S.myId).delete()}catch(e){}}
   S.mode="bot";S.code="";S.room=null;S.players={};S.props={};S.reqs=[];S.host=false;S.lastPhase="";renderReq();
-  $("cd-bar").classList.add("hidden");lobbyMsg("");show("lobby");
+  $("cd-bar").classList.add("hidden");setAlarm(false,0);hideVoteModal();lobbyMsg("");show("lobby");
 }
 
 /* ===== אירועים ===== */
@@ -878,6 +923,9 @@ $("score-area").addEventListener("click",e=>{
   if(e.target.closest("#btn-skip")){advance(RK());return}
   if(e.target.closest("#btn-end-game"))sheet("לסיים את המשחק עכשיו?","הניקוד של הסיבוב הזה ייכנס לסיכום.",[{t:"כן, לסיים",cls:"btn-rose",f:endGameNow}]);
 });
+const castVote=yes=>{const m=$("vote-modal"),id=m.dataset.id;if(!id)return;m.classList.add("hidden");m.dataset.id="";voteProp(id,yes)};
+$("vote-yes").addEventListener("click",()=>castVote(true));
+$("vote-no").addEventListener("click",()=>castVote(false));
 $("sheet-cancel").addEventListener("click",closeSheet);
 $("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
 $("req-box").addEventListener("click",async e=>{
