@@ -370,7 +370,7 @@ var P=[
 ["הסר מילה","Remove word"],["הסר את","Remove"],["הסר","Remove"],["מהרשימה","from the list"],["ניקוד (תמיד)","Score (always)"],
 ["קטגוריה חדשה, למשל: סוגי כלבים","New category, e.g. Dog breeds"],["הוסף","Add"],["אפשר להוסיף עד","You can add up to"],
 ["ההגדרות לא נשמרו","Settings were not saved"],["כתבו שם לקטגוריה","Type a category name"],["כבר יש קטגוריה כזו","That category already exists"],
-["אפשר עד","Up to"],["מילה כפולה","Duplicate word"],["עוד מילה","Another word"],["מילה","Word"],["באות","with"],["עד","up to"],
+["אפשר עד","Up to"],["מילה כפולה","Duplicate word"],["המילה כבר בשימוש בקטגוריה אחרת","This word is already used in another category"],["עוד מילה","Another word"],["מילה","Word"],["באות","with"],["עד","up to"],
 ["הסיבוב נעצר…","Round stopped…"],["חסרות עוד","missing"],["חזרתי לכתוב","Back to writing"],["מחכים ל","Waiting for"],
 ["אמרו \"אין לי עוד","said \"I have no more"],["לפסול את התשובה","Reject the answer"],["לפסול את","Reject"],["לאשר את התשובה (היא נכונה)","Accept the answer (it's correct)"],
 ["לאשר את","Accept"],["הן אותה תשובה","are the same answer"],["לתת ל","Give "],["נק׳ ב","pts in "],["של","of"],["ו","and"],["התקבל","Accepted"],["לא התקבל","Not accepted"],
@@ -644,10 +644,19 @@ async function newGame(){
 }
 
 /* ===== מה שאני כותב: נשמר אוטומטית, בלי צורך ללחוץ "+" ===== */
-function myAnswers(){const a={};cats().forEach(c=>{const seen=new Set();a[c.key]=(S.my.fields[c.key]||[]).map(norm).filter(w=>{const k=key(w);if(!k||seen.has(k))return false;seen.add(k);return true})});return a}
+/* אותה מילה לא יכולה להופיע בשתי קטגוריות שונות באותו סיבוב – המאוחרת נפסלת (אור אדום) */
+function stampOf(){const rk=RK(S.room);if(S.my.stampRK!==rk){S.my.stampRK=rk;S.my.stamp={}}return S.my.stamp}
+function crossLosers(){
+  const st=stampOf(),by={},lose=new Set();let n=0;
+  cats().forEach(c=>(S.my.fields[c.key]||[]).forEach((v,i)=>{const kk=key(v||"");if(!kk)return;(by[kk]=by[kk]||[]).push({c:c.key,i,t:st[c.key+"|"+i]||0,o:n++})}));
+  Object.values(by).forEach(a=>{if(a.length<2)return;a.sort((x,y)=>x.t-y.t||x.o-y.o);const own=a[0].c;a.forEach(e=>{if(e.c!==own)lose.add(e.c+"|"+e.i)})});
+  return lose;
+}
+function updateAllCats(){cats().forEach(c=>updateCat(c.key))}
+function myAnswers(){const a={},lose=S.room?crossLosers():new Set();cats().forEach(c=>{const seen=new Set();a[c.key]=(S.my.fields[c.key]||[]).map((w,i)=>lose.has(c.key+"|"+i)?"":norm(w)).filter(w=>{const k=key(w);if(!k||seen.has(k))return false;seen.add(k);return true})});return a}
 function scheduleSync(){S.dirty=true;clearTimeout(S.syncT);S.syncT=setTimeout(flushSync,500)}
 async function flushSync(){clearTimeout(S.syncT);if(!S.dirty||!S.room||!S.my.rk)return;S.dirty=false;await updatePlayer(S.myId,{answers:myAnswers(),ansRK:S.my.rk})}
-function myValidCount(){const L=S.room.letter;return cats().filter(c=>(S.my.fields[c.key]||[]).some(v=>checkWord(c.key,key(v),L).ok)).length}
+function myValidCount(){const L=S.room.letter,lose=crossLosers();return cats().filter(c=>(S.my.fields[c.key]||[]).some((v,i)=>!lose.has(c.key+"|"+i)&&checkWord(c.key,key(v),L).ok)).length}
 
 /* ===== תגובה לשינויים בחדר ===== */
 function onRoom(d){
@@ -805,10 +814,10 @@ function catCardInner(c){
 function renderBoard(){$("board").innerHTML=cats().map(c=>`<div class="card" data-card="${esc(c.key)}">${catCardInner(c)}</div>`).join("");cats().forEach(c=>updateCat(c.key))}
 function renderCat(k){const c=cats().find(x=>x.key===k);const el=document.querySelector(`[data-card="${CSS.escape(k)}"]`);if(c&&el){el.innerHTML=catCardInner(c);updateCat(k)}}
 function updateCat(k){
-  const L=S.room.letter;let hint="";const seen=new Set();
+  const L=S.room.letter;let hint="";const seen=new Set();const lose=crossLosers();
   document.querySelectorAll(`#board input[data-in="${CSS.escape(k)}"]`).forEach(el=>{
     const kk=key(el.value);let cls="";
-    if(kk){const r=checkWord(k,kk,L);if(seen.has(kk)){cls="bad";hint=hint||"מילה כפולה"}else if(r.ok)cls="ok";else{cls="bad";hint=hint||r.why}seen.add(kk)}
+    if(kk){const r=checkWord(k,kk,L);if(lose.has(k+"|"+el.dataset.i)){cls="bad";hint=hint||"המילה כבר בשימוש בקטגוריה אחרת"}else if(seen.has(kk)){cls="bad";hint=hint||"מילה כפולה"}else if(r.ok)cls="ok";else{cls="bad";hint=hint||r.why}seen.add(kk)}
     el.classList.toggle("ok",cls==="ok");el.classList.toggle("bad",cls==="bad");
   });
   const h=document.querySelector(`[data-hint="${CSS.escape(k)}"]`);if(h)h.textContent=hint;
@@ -1100,7 +1109,7 @@ $("settings").addEventListener("click",e=>{
   if(e.target.closest("#btn-add-cat"))addCustomCat();
 });
 $("settings").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="input-new-cat"){e.preventDefault();addCustomCat()}});
-$("board").addEventListener("input",e=>{const el=e.target;if(!el.dataset||!el.dataset.in)return;const c=el.dataset.in,i=Number(el.dataset.i);if(!S.my.fields[c])return;S.my.fields[c][i]=el.value;updateCat(c);updatePlayUI();scheduleSync()});
+$("board").addEventListener("input",e=>{const el=e.target;if(!el.dataset||!el.dataset.in)return;const c=el.dataset.in,i=Number(el.dataset.i);if(!S.my.fields[c])return;const was=key(S.my.fields[c][i]||"");S.my.fields[c][i]=el.value;if(key(el.value)!==was)stampOf()[c+"|"+i]=Date.now();updateAllCats();updatePlayUI();scheduleSync()});
 $("board").addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.dataset||!e.target.dataset.in)return;e.preventDefault();
   const list=[...document.querySelectorAll("#board input[data-in]")],next=list[list.indexOf(e.target)+1];if(next){next.focus();next.scrollIntoView({block:"center",behavior:"smooth"})}else e.target.blur()});
 $("board").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const c=b.dataset.cat;if(!S.my.fields[c])return;
