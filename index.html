@@ -377,7 +377,7 @@ var P=[
 ["הצבעת","You voted"],["תיקון","Fix"],["תיקונים שעשית","Fixes you made"],["הצעות תיקון – הרוב קובע","Suggested fixes – majority decides"],["לא תקין","invalid"],
 ["נקודות","points"],["שונה ידנית","changed manually"],["ניקוד שלך בסיבוב","Your score this round"],["לתוצאות","To results"],["לסיבוב הבא","Next round"],
 ["אישרת – מחכים לשאר","Confirmed – waiting for the others"],["יש","There are"],["הצעות שעוד לא הצבעת עליהן","suggestions you haven't voted on yet"],
-["לסיים את המשחק עכשיו","End the game now"],["להמשיך בלי","Continue without"],["אם מישהו לא מגיב – אפשר יהיה להמשיך בלעדיו בעוד","If someone doesn't respond – you can continue without them in"],
+["לסיים את המשחק עכשיו","End the game now"],["לסיים את המשחק","End the game"],["רוצה לסיים את המשחק","wants to end the game"],["האם לסיים את המשחק?","Do you want to end the game?"],["הרוב לא רוצה לסיים את המשחק","Most players don't want to end the game"],["כבר יש הצבעה על סיום המשחק","A vote to end the game is already open"],["נשלחה לכולם שאלה: לסיים את המשחק?","Sent to everyone: end the game?"],["להמשיך בלי","Continue without"],["אם מישהו לא מגיב – אפשר יהיה להמשיך בלעדיו בעוד","If someone doesn't respond – you can continue without them in"],
 ["שניות","seconds"],["כבר יש הצעה כזו","That suggestion already exists"],["התיקון בוצע","Fix applied"],["ההצעה נשלחה להצבעה","Suggestion sent for a vote"],
 ["זו אותה תשובה כמו…","It's the same answer as…"],["אותה תשובה כמו…","Same answer as…"],["זהה ל","is the same as"],["לשנות ניקוד ידנית","Change score manually"],
 ["שינוי ניקוד ידני","Manual score change"],["עכשיו","now"],["לצאת מהמשחק? כל מה שעשית יימחק","Leave the game? Everything you did will be deleted"],
@@ -547,7 +547,9 @@ function unlearn(cat,k){const a=S.disq[cat];if(!a)return;const i=a.indexOf(k);if
 const needVotes=N=>Math.floor(N/2)+1;
 function voteCount(p){const v=p.votes||{};const hs=humans();return{yes:hs.filter(h=>v[h.id]===true).length,no:hs.filter(h=>v[h.id]===false).length,N:hs.length}}
 function propState(p){const{yes,no,N}=voteCount(p);const nd=needVotes(N);if(yes>=nd)return"passed";if(no>N-nd)return"failed";return"open"}
-const propsNow=()=>{const rk=RK();return Object.values(S.props).filter(p=>p.rk===rk).sort((a,b)=>(a.at||0)-(b.at||0))};
+const endPropsNow=()=>{const rk=RK();return Object.values(S.props).filter(p=>p.rk===rk&&p.type==="endgame").sort((a,b)=>(a.at||0)-(b.at||0))};
+const propsNow=()=>{const rk=RK();return Object.values(S.props).filter(p=>p.rk===rk&&p.type!=="endgame").sort((a,b)=>(a.at||0)-(b.at||0))};
+const openEndNeedingMyVote=()=>endPropsNow().filter(p=>propState(p)==="open"&&(p.votes||{})[S.myId]===undefined);
 const openPropsNeedingMyVote=()=>propsNow().filter(p=>propState(p)==="open"&&(p.votes||{})[S.myId]===undefined);
 const isReady=p=>!!p&&p.readyRK===RK()&&p.readyN===propsNow().length;
 const allReady=()=>{const hs=humans();return hs.length>0&&hs.every(isReady)};
@@ -634,6 +636,12 @@ async function advance(rk){
     const used=[...(d.used||[])],l=pickLetter(used,d.settings);used.push(l);
     return{phase:"playing",round:d.round+1,letter:l,used,history,roundEnd:d.settings.time?Date.now()+d.settings.time*1000:0,finisher:null,cdEnd:0}});
 }
+function askEnd(){
+  if(!S.room||S.room.phase!=="scoring")return;
+  if(endPropsNow().some(p=>propState(p)==="open"))return toast("כבר יש הצבעה על סיום המשחק");
+  const rk=RK();putProp({id:rk+"_end_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),rk,type:"endgame",cat:"",pid:"",word:"",word2:"",pts:-1,by:S.myId,byName:S.myName,votes:{},at:Date.now()});
+  toast("נשלחה לכולם שאלה: לסיים את המשחק?");
+}
 async function endGameNow(){
   const rk=RK(),t=roundTotals();closeSheet();
   await roomTx(d=>(RK(d)===rk&&d.phase==="scoring")?{phase:"ended",history:[...(d.history||[]),{l:d.letter,s:t.s,n:t.n}]}:null);
@@ -683,7 +691,9 @@ function onPlayers(){
   /* יוצר החדר יצא? התפקיד עובר לשחקן שהצטרף ראשון */
   if(!isBot()&&R.host&&Object.keys(S.players).length&&!S.players[R.host]){const first=humans()[0];if(first&&first.id===S.myId){const old=R.host;roomTx(d=>d.host===old?{host:S.myId}:null).then(ok=>{if(ok)toast("את/ה עכשיו יוצר/ת החדר")})}}
 }
-function onProps(){if(S.room&&S.room.phase==="scoring")renderScore()}
+const endAnnounced=new Set();
+function onProps(){if(S.room&&S.room.phase==="scoring"){renderScore();
+  endPropsNow().forEach(p=>{const st=propState(p);if(st==="passed")endGameNow();else if(st==="failed"&&!endAnnounced.has(p.id)){endAnnounced.add(p.id);toast("הרוב לא רוצה לסיים את המשחק")}})}}
 function startLocalRound(rk){
   S.my={rk,fields:{}};cats().forEach(c=>S.my.fields[c.key]=[""]);S.dirty=false;S.hostReadyAt=0;
   if(isBot()&&botPlayers().length){botPlayers().forEach(b=>{b.answers={};b.ansRK=rk});runBot()}
@@ -703,11 +713,13 @@ addEventListener("resize",syncVV);syncVV();
 function hideVoteModal(){const m=$("vote-modal");if(!m.classList.contains("hidden")){m.classList.add("hidden");m.dataset.id=""}}
 function renderVoteModal(){
   const m=$("vote-modal"),R=S.room;
-  const list=(R&&R.phase==="scoring"&&!isBot())?openPropsNeedingMyVote():[];
+  const list=(R&&R.phase==="scoring"&&!isBot())?[...openEndNeedingMyVote(),...openPropsNeedingMyVote()]:[];
   if(!list.length){hideVoteModal();return}
   const p=list[0],{yes,no,N}=voteCount(p);
   if(m.dataset.id!==p.id){m.dataset.id=p.id;try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}}
-  $("vote-body").innerHTML=`<b>${esc(p.byName)}</b> מציע/ה ${esc(propText(p))}`;
+  const isEnd=p.type==="endgame";
+  $("vote-body").innerHTML=isEnd?`<b>${esc(p.byName)}</b> רוצה לסיים את המשחק.<br>האם לסיים את המשחק?`:`<b>${esc(p.byName)}</b> מציע/ה ${esc(propText(p))}`;
+  $("vote-yes").textContent=isEnd?"כן":"👍 מסכים/ה";$("vote-no").textContent=isEnd?"לא":"👎 לא";
   $("vote-status").textContent=`בעד ${yes} · נגד ${no} · צריך ${needVotes(N)}`+(list.length>1?` · עוד ${list.length-1} ממתינות`:"");
   m.classList.remove("hidden");
 }
@@ -865,7 +877,7 @@ function renderReady(){
   else h=`<button id="btn-ready" type="button" class="btn ${ready?"btn-ghost":"btn-green"}" ${ready?"disabled":""}>${ready?"✓ אישרת – מחכים לשאר":(last?"✓ מסכים/ה לניקוד – לתוצאות":"✓ מסכים/ה לניקוד – לסיבוב הבא")}</button>
     ${pend?`<p class="small warn center bold">יש ${pend} הצעות שעוד לא הצבעת עליהן</p>`:""}
     <ul class="ready-list">${hs.map(p=>`<li>${isReady(p)?"✅":"⏳"} ${esc(p.name)}</li>`).join("")}</ul><div id="skip-wrap"></div>`;
-  if(S.host)h+=`<button id="btn-end-game" type="button" class="btn btn-ghost">🏁 לסיים את המשחק עכשיו</button>`;
+  h+=`<button id="btn-end-game" type="button" class="btn btn-ghost">🏁 לסיים את המשחק</button>`;
   $("ready-box").innerHTML=h;updateSkip(Date.now());
 }
 function updateSkip(now){
@@ -1133,7 +1145,7 @@ $("score-area").addEventListener("click",e=>{
   const p=e.target.closest("[data-act='pts']");if(p){openScoreSheet(p.dataset.pid,p.dataset.cat);return}
   if(e.target.closest("#btn-ready")){const n=openPropsNeedingMyVote().length;if(n)return toast("קודם הצביעו על ההצעות הפתוחות");updatePlayer(S.myId,{readyRK:RK(),readyN:propsNow().length});return}
   if(e.target.closest("#btn-skip")){advance(RK());return}
-  if(e.target.closest("#btn-end-game"))sheet("לסיים את המשחק עכשיו?","הניקוד של הסיבוב הזה ייכנס לסיכום.",[{t:"כן, לסיים",cls:"btn-rose",f:endGameNow}]);
+  if(e.target.closest("#btn-end-game")){if(isBot())sheet("לסיים את המשחק עכשיו?","הניקוד של הסיבוב הזה ייכנס לסיכום.",[{t:"כן, לסיים",cls:"btn-rose",f:endGameNow}]);else askEnd()}
 });
 const castVote=yes=>{const m=$("vote-modal"),id=m.dataset.id;if(!id)return;m.classList.add("hidden");m.dataset.id="";voteProp(id,yes)};
 $("vote-yes").addEventListener("click",()=>castVote(true));
