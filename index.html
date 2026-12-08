@@ -27,6 +27,7 @@ if(u==="en"){document.documentElement.lang="en";document.documentElement.dir="lt
 :root{--bg:#0f172a;--card:#1e293b;--panel:#0b1324;--line:#334155;--text:#f8fafc;--muted:#cbd5e1;--faint:#94a3b8;--accent:#fbbf24;--amber:#f59e0b;--amber-ink:#0f172a;--blue:#0369a1;--green:#047857;--rose:#be123c;--ok:#6ee7b7;--ok-bg:rgba(16,185,129,.14);--ok-line:#10b981;--bad:#fda4af;--bad-bg:rgba(225,29,72,.18);--bad-line:#e11d48;--input:#020617;--chip:#475569;--chip-ink:#ffffff;--shadow:0 12px 30px -12px rgba(0,0,0,.7);color-scheme:dark}
 :root[data-theme="light"]{--bg:#eef2f7;--card:#ffffff;--panel:#f1f5f9;--line:#cbd5e1;--text:#0f172a;--muted:#334155;--faint:#5b6b80;--accent:#b45309;--amber:#f59e0b;--amber-ink:#0f172a;--blue:#0369a1;--green:#047857;--rose:#be123c;--ok:#047857;--ok-bg:#ecfdf5;--ok-line:#10b981;--bad:#be123c;--bad-bg:#fff1f2;--bad-line:#e11d48;--input:#ffffff;--chip:#e2e8f0;--chip-ink:#0f172a;--shadow:0 12px 30px -14px rgba(15,23,42,.3);color-scheme:light}
 *,::before,::after{box-sizing:border-box}
+html,body{overscroll-behavior-y:contain}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:'Heebo',system-ui,sans-serif;font-size:17px;line-height:1.5;background:var(--bg);color:var(--text);padding-top:env(safe-area-inset-top,0px)}
 h1,h2,h3,p,ul{margin:0}ul{list-style:none;padding:0}
@@ -128,6 +129,11 @@ button:disabled{cursor:not-allowed}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:36rem;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto}
 .sheet>*+*{margin-top:10px}
+.leave-card{width:100%;max-width:22rem;border:3px solid var(--amber);background:#cbd5e1;color:#0f172a;box-shadow:0 0 0 3px rgba(245,158,11,.25),0 12px 40px rgba(0,0,0,.5)}
+:root[data-theme="dark"] .leave-card{background:#475569;color:#f8fafc}
+:root[data-theme="dark"] .leave-card .muted{color:#e2e8f0}
+.leave-card .muted{color:#334155}
+#leave-modal{background:rgba(0,0,0,.7)}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55;display:flex;align-items:center;justify-content:center;padding:16px}
 .req-box{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;max-width:36rem;margin:0 auto}
 .req-box>*+*{margin-top:8px}
@@ -304,6 +310,14 @@ button:disabled{cursor:not-allowed}
     <button id="sheet-cancel" class="btn btn-ghost btn-back" type="button">ביטול</button>
   </div>
 </div>
+<div id="leave-modal" class="hidden modal-bg" style="z-index:80" role="dialog" aria-modal="true" aria-labelledby="leave-title">
+  <div class="card stack leave-card center">
+    <div style="font-size:44px;line-height:1">🚪</div>
+    <h3 id="leave-title" class="title">האם אתה רוצה לצאת מארץ עיר אונליין?</h3>
+    <p class="muted small">כל מה שעשית יימחק</p>
+    <div class="row"><button id="leave-no" class="btn btn-blue grow" type="button">לא</button><button id="leave-yes" class="btn btn-blue grow" type="button">כן</button></div>
+  </div>
+</div>
 <div id="alarm" class="alarm hidden" aria-hidden="true"></div>
 <div id="edge-timer" class="edge-timer hidden" role="timer" aria-live="off"></div>
 <div id="vote-modal" class="hidden modal-bg vote-bg" role="dialog" aria-modal="true" aria-labelledby="vote-title">
@@ -367,7 +381,7 @@ var P=[
 ["שניות","seconds"],["כבר יש הצעה כזו","That suggestion already exists"],["התיקון בוצע","Fix applied"],["ההצעה נשלחה להצבעה","Suggestion sent for a vote"],
 ["זו אותה תשובה כמו…","It's the same answer as…"],["אותה תשובה כמו…","Same answer as…"],["זהה ל","is the same as"],["לשנות ניקוד ידנית","Change score manually"],
 ["שינוי ניקוד ידני","Manual score change"],["עכשיו","now"],["לצאת מהמשחק? כל מה שעשית יימחק","Leave the game? Everything you did will be deleted"],
-["לצאת מהמשחק?","Leave the game?"],["החברים ימשיכו בלעדייך.","Your friends will continue without you."],["כן, לצאת","Yes, leave"],
+["לצאת מהמשחק?","Leave the game?"],["האם אתה רוצה לצאת מארץ עיר אונליין?","Do you want to leave Categories Online?"],["כל מה שעשית יימחק","Everything you did will be deleted"],["החברים ימשיכו בלעדייך.","Your friends will continue without you."],["כן, לצאת","Yes, leave"],
 ["כן, לסיים","Yes, end it"],["לסיים את המשחק עכשיו?","End the game now?"],["הניקוד של הסיבוב הזה ייכנס לסיכום.","This round's score will be included in the summary."],
 ["המשחק עם חברים עוד לא מחובר לשרת (חסרות הגדרות Firebase בקוד)","Online play isn't connected to the server yet (Firebase settings missing)"],
 ["אין חיבור לשרת כרגע – נסו שוב בעוד רגע","No server connection right now – try again in a moment"],
@@ -937,7 +951,19 @@ function openBotRoom(){
 const FIREBASE_CONFIG={apiKey: "AIzaSyDGInEXUp1otNg6FNQulJ0h8fNT3zC4Hy8",authDomain:"eretz-ir-8eb25.firebaseapp.com",projectId:"eretz-ir-8eb25",appId:"1:775882088253:web:79a774ee65701911b26f54"};
   history.pushState({g:1},"");
 const TR=window.__tr||(x=>x);
-addEventListener("popstate",function(){if(confirm(TR("לצאת מהמשחק? כל מה שעשית יימחק"))){history.back();}else{history.pushState({g:1},"");}});
+let leaveYes=null;
+function leaveAsk(show,yes){const m=document.getElementById("leave-modal");if(m)m.classList.toggle("hidden",!show);leaveYes=show?(yes||null):null}
+addEventListener("popstate",function(){history.pushState({g:1},"");leaveAsk(true,function(){window.__switching=true;history.go(-2)})});
+(function(){var y0=null;
+  addEventListener("touchstart",function(e){y0=(window.scrollY<=0&&e.touches.length===1)?e.touches[0].clientY:null},{passive:true});
+  addEventListener("touchmove",function(e){if(y0===null)return;var dy=e.touches[0].clientY-y0;
+    if(dy>110){y0=null;var m=document.getElementById("leave-modal");if(m&&m.classList.contains("hidden"))leaveAsk(true,function(){window.__switching=true;location.reload()})}
+    else if(window.scrollY>0)y0=null},{passive:true});
+  addEventListener("touchend",function(){y0=null},{passive:true});})();
+addEventListener("keydown",function(e){if(e.key==="F5"||((e.ctrlKey||e.metaKey)&&(e.key==="r"||e.key==="R"))){e.preventDefault();leaveAsk(true,function(){window.__switching=true;location.reload()})}});
+document.addEventListener("click",function(e){
+  if(e.target.closest("#leave-no")){leaveAsk(false);return}
+  if(e.target.closest("#leave-yes")){const f=leaveYes;leaveAsk(false);if(f)f()}});
 addEventListener("beforeunload",function(e){if(window.__switching)return;e.preventDefault();e.returnValue="";});
 /* ================================================================================== */
   addEventListener("click",function(){if(!history.state||!history.state.g)history.pushState({g:1},"");},{once:true});
@@ -1044,7 +1070,7 @@ $("btn-start-bot").addEventListener("click",openBotRoom);
 $("btn-create-room").addEventListener("click",createRoom);
 $("btn-join-room").addEventListener("click",joinRoom);
 $("input-room-code").addEventListener("keydown",e=>{if(e.key==="Enter")joinRoom()});
-$("btn-leave-room").addEventListener("click",leaveRoom);
+$("btn-leave-room").addEventListener("click",()=>leaveAsk(true,leaveRoom));
 $("btn-start").addEventListener("click",startGame);
 $("btn-invite").addEventListener("click",()=>{
   const u=new URL(location.href);u.hash="";u.search="";u.searchParams.set("room",S.code);const t=TR("בואו לשחק ארץ עיר! קוד חדר")+`: ${S.code}\n${u.toString()}`;
@@ -1079,8 +1105,8 @@ $("board").addEventListener("click",e=>{const b=e.target.closest("[data-act]");i
   else if(b.dataset.act==="rm"){S.my.fields[c].splice(Number(b.dataset.i),1);renderCat(c);updatePlayUI();scheduleSync()}});
 $("btn-finish").addEventListener("click",finish);
 $("btn-done").addEventListener("click",async()=>{const rk=RK(),me=S.players[S.myId];if(!me)return;await flushSync();updatePlayer(S.myId,{doneRK:me.doneRK===rk?"":rk})});
-$("btn-exit").addEventListener("click",()=>sheet("לצאת מהמשחק?",isBot()?"":"החברים ימשיכו בלעדייך.",[{t:"כן, לצאת",cls:"btn-rose",f:leaveRoom}]));
-$("btn-end-exit").addEventListener("click",leaveRoom);
+$("btn-exit").addEventListener("click",()=>leaveAsk(true,leaveRoom));
+$("btn-end-exit").addEventListener("click",()=>leaveAsk(true,leaveRoom));
 $("btn-new-game").addEventListener("click",newGame);
 /* לחיצה ארוכה לביטול עצירה */
 let holdT=null;const hb=$("cd-cancel");
