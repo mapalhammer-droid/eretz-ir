@@ -953,7 +953,7 @@ const FIREBASE_CONFIG={apiKey: "AIzaSyDGInEXUp1otNg6FNQulJ0h8fNT3zC4Hy8",authDom
 const TR=window.__tr||(x=>x);
 let leaveYes=null;
 function leaveAsk(show,yes){const m=document.getElementById("leave-modal");if(m)m.classList.toggle("hidden",!show);leaveYes=show?(yes||null):null}
-function goOut(){window.__switching=true;history.go(-((window.__ours||1)+1));setTimeout(function(){try{window.close()}catch(e){}},500)}
+function goOut(){window.__switching=true;history.go(-((window.__ours||1)+1));setTimeout(function(){try{window.close()}catch(e){}setTimeout(function(){location.replace("about:blank")},250)},450)}
 addEventListener("popstate",function(){window.__ours=Math.max(0,(window.__ours||1)-1);if(window.__ours<1){history.pushState({g:1},"");window.__ours++}window.__needPush=true;leaveAsk(true,goOut)});
 /* אנדרואיד/כרום מדלגים על כניסות היסטוריה שנוצרו בלי מגע של המשתמש – לכן דוחפים כניסה חדשה בכל מגע ראשון */
 ["pointerdown","touchstart","touchend","click","keydown"].forEach(function(t){addEventListener(t,function(){
