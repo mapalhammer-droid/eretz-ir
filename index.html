@@ -15,7 +15,10 @@
 /* ערכת צבעים: נבחרת במסך הפתיחה ונשמרת בטלפון. ברירת מחדל: לפי הגדרת הטלפון */
 (function(){var t=null;try{t=localStorage.getItem("eretz_theme")}catch(e){}
 if(t!=="light"&&t!=="dark")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";
-document.documentElement.setAttribute("data-theme",t);})();
+document.documentElement.setAttribute("data-theme",t);
+var u="he";try{u=JSON.parse(localStorage.getItem("eretz_ui")||'"he"')}catch(e){}
+if(u!=="en")u="he";window.__UI=u;
+if(u==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&display=swap" rel="stylesheet">
@@ -51,8 +54,11 @@ button:disabled{cursor:not-allowed}
 .btn-ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
 .btn-auto{width:auto}
 .btn-small{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;font-weight:800;font-size:16px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
+#btn-open-learned{white-space:nowrap;flex:none}
+.btn-strong{border:2px solid var(--accent);font-weight:900;color:var(--text)}
+.btn-back{border-color:var(--accent)!important;color:var(--accent)!important}
 .btn-small.yes{background:var(--green);border-color:var(--green);color:#fff}
-.link{min-height:44px;padding:0 6px;font-size:15px;color:var(--faint);text-decoration:underline}
+.link{min-height:44px;padding:0 16px;font-size:16px;font-weight:900;color:var(--text);background:var(--panel);border:2px solid var(--accent);border-radius:12px;text-decoration:none}
 .input{width:100%;min-height:52px;font-size:18px;background:var(--input);border:2px solid var(--line);border-radius:14px;padding:0 14px;color:var(--text)}
 .input::placeholder{color:var(--faint);opacity:1}
 .input:focus{border-color:#38bdf8;outline:none}
@@ -136,6 +142,8 @@ button:disabled{cursor:not-allowed}
 .vote-bg{z-index:65;background:rgba(0,0,0,.72)}
 .vote-card{max-width:28rem;width:100%;border:2px solid var(--amber)}
 .vote-text{font-size:20px;font-weight:800;line-height:1.45}
+.let-grid{display:flex;flex-wrap:wrap;gap:8px}
+.let-chip{min-width:46px;justify-content:center;padding:0 10px;font-size:19px;font-weight:900}
 </style>
 </head>
 <body>
@@ -147,6 +155,10 @@ button:disabled{cursor:not-allowed}
 
 <!-- ===== מסך 1: פתיחה (שם + בהיר/כהה + כניסה) ===== -->
 <main id="screen-name" class="card stack">
+  <div class="seg" id="ui-group" role="group" aria-label="Language / שפה" dir="ltr">
+    <button type="button" class="grow" data-ui-pick="he" aria-pressed="false">עברית</button>
+    <button type="button" class="grow" data-ui-pick="en" aria-pressed="false">English</button>
+  </div>
   <svg viewBox="0 0 200 200" class="logo" role="img" aria-label="להבה סגולה">
     <defs><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs>
     <path d="M100 8C110 45 160 70 160 125C160 165 132 192 100 192C68 192 40 165 40 125C40 95 58 80 66 58C78 78 82 88 92 90C86 60 90 32 100 8Z" fill="#a855f7" opacity=".55" filter="url(#gl)"/>
@@ -181,12 +193,8 @@ button:disabled{cursor:not-allowed}
     <button id="btn-change-name" class="link" type="button">החלף שם</button>
   </div>
   <section class="card stack">
-    <h2 class="bold" style="color:#38bdf8">🤖 משחק נגד בוט</h2>
-    <div class="seg" id="diff-group" role="group" aria-label="רמת הבוט">
-      <button type="button" data-diff="easy" aria-pressed="false" class="grow">קל</button>
-      <button type="button" data-diff="medium" aria-pressed="true" class="grow">בינוני</button>
-      <button type="button" data-diff="hard" aria-pressed="false" class="grow">קשה</button>
-    </div>
+    <h2 class="bold" style="color:#38bdf8">🤖 משחק נגד בוטים</h2>
+    <p class="small muted">אפשר לבחור עד 3 בוטים ורמת קושי לכל אחד, בהגדרות.</p>
     <button id="btn-start-bot" class="btn btn-blue" type="button">להגדרות ולהתחלה</button>
   </section>
   <section class="card stack">
@@ -245,7 +253,7 @@ button:disabled{cursor:not-allowed}
         <div class="letter-box"><span class="tiny">אות</span><b id="round-letter">א</b></div>
         <div><div class="bold" id="round-label">סיבוב 1</div><div class="small muted" id="valid-line"></div></div>
       </div>
-      <div class="row" style="gap:6px"><span id="timer" class="timer hidden">0:00</span><button id="btn-exit" class="btn-small" type="button" aria-label="יציאה מהמשחק" style="min-width:44px;padding:0 10px">✕</button></div>
+      <div class="row" style="gap:6px"><span id="timer" class="timer hidden">0:00</span><button id="btn-exit" class="btn-small btn-strong" type="button" aria-label="יציאה מהמשחק" style="min-width:44px;padding:0 10px">✕</button></div>
     </div>
   </div>
   <div id="play-area" class="stack">
@@ -274,7 +282,7 @@ button:disabled{cursor:not-allowed}
   </section>
   <button id="btn-new-game" class="btn btn-amber" type="button">🔄 משחק חדש עם אותם חברים</button>
   <p id="end-wait" class="hidden center muted bold">מחכים שיוצר/ת החדר יתחיל/תתחיל משחק חדש…</p>
-  <button id="btn-end-exit" class="btn btn-ghost" type="button">יציאה למסך הבחירה</button>
+  <button id="btn-end-exit" class="btn btn-ghost btn-back" type="button">יציאה למסך הבחירה</button>
 </main>
 </div>
 
@@ -293,7 +301,7 @@ button:disabled{cursor:not-allowed}
     <h3 id="sheet-title" class="title"></h3>
     <p id="sheet-sub" class="muted small"></p>
     <div id="sheet-items" class="stack-s"></div>
-    <button id="sheet-cancel" class="btn btn-ghost" type="button">ביטול</button>
+    <button id="sheet-cancel" class="btn btn-ghost btn-back" type="button">ביטול</button>
   </div>
 </div>
 <div id="alarm" class="alarm hidden" aria-hidden="true"></div>
@@ -310,13 +318,105 @@ button:disabled{cursor:not-allowed}
 <div id="toast" class="hidden toast" role="status"></div>
 
 <script>
+/* ===== תרגום המסך לאנגלית (פועל רק כשבוחרים English במסך הפתיחה) ===== */
+(function(){
+if(window.__UI!=="en")return;
+var P=[
+["ארץ עיר אונליין","Categories Online"],["ארץ עיר","Categories"],["פסולות","Rejected"],["להבה סגולה","purple flame"],
+["ברוכים הבאים לארץ עיר","Welcome to Categories"],["איך קוראים לך?","What's your name?"],["הקלד/י שם","Type a name"],
+["איך המסך ייראה?","How should the screen look?"],["בחירת רקע","Choose theme"],["בהיר","Light"],["כהה","Dark"],["כניסה","Enter"],
+["שלום","Hello"],["החלף שם","Change name"],["משחק נגד בוטים","Play vs bots"],["משחק נגד הבוט","Play vs bot"],
+["אפשר לבחור עד 3 בוטים ורמת קושי לכל אחד, בהגדרות.","You can choose up to 3 bots and a level for each, in settings."],
+["להגדרות ולהתחלה","Settings & start"],["אונליין עם חברים","Online with friends"],["מתחבר…","Connecting…"],["צור חדר","Create room"],
+["יש לך קוד מחבר/ה?","Got a code from a friend?"],["4 ספרות","4 digits"],["הצטרף/י","Join"],["הצטרף","Join"],["חדר המתנה","Waiting room"],
+["יציאה למסך הבחירה","Back to menu"],["יציאה מהמשחק","Leave game"],["יציאה","Exit"],["קוד החדר","Room code"],["הזמנת חברים","Invite friends"],
+["שחקנים בחדר","Players in room"],["הגדרות המשחק","Game settings"],["הגרל אות והתחל","Draw a letter & start"],
+["סיים/ה! הזמן שנשאר","finished! Time left"],["לחצתי בטעות – החזק/י כדי לבטל את העצירה","Pressed by mistake – hold to cancel the stop"],
+["לחצתי בטעות – החזק/י לביטול","Pressed by mistake – hold to cancel"],["אות","Letter"],["סיבובים","rounds"],["סיבוב","Round"],
+["סיימתי!","I'm done!"],["אין לי עוד – אפשר לסיים בלעדיי","I have no more – you can finish without me"],
+["לחיצה על מילה או על הניקוד = הצעה לתקן","Tap a word or its score = suggest a fix"],["ניקוד מצטבר","Total score"],
+["סוף המשחק!","Game over!"],["משחק חדש עם אותם חברים","New game with the same friends"],
+["מחכים שיוצר/ת החדר יתחיל/תתחיל משחק חדש…","Waiting for the room creator to start a new game…"],
+["מילים שנפסלו בהצבעה נשמרות כאן ונפסלות אוטומטית במשחקים הבאים שתפתח/י.","Words rejected by vote are saved here and rejected automatically in your next games."],
+["מילים שנפסלו","Rejected words"],["נק׳","pts"],["סגור","Close"],["אפס רשימה","Clear list"],["ביטול","Cancel"],["הצבעה","Vote"],
+["מסכים/ה לניקוד – לתוצאות","Agree with scores – to results"],["מסכים/ה לניקוד – לסיבוב הבא","Agree with scores – next round"],
+["מסכים/ה","Agree"],["לא","No"],["ארץ","Country"],["עיר","City"],["חי","Animal"],["צומח","Plant"],["דומם","Object"],["שם","Name"],["מקצוע","Profession"],["סרט","Movie"],
+["קל","Easy"],["בינוני","Medium"],["קשה","Hard"],["שחקן/ית שיצא/ה","A player who left"],["לא מתחיל ב-","Doesn't start with "],["קצר מדי","Too short"],
+["ברשימת הפסולות","In the rejected list"],["נפסל בהצבעה","Rejected by vote"],["שגיאת סנכרון – בדקו חיבור","Sync error – check connection"],
+["ההצעה לא נשלחה","The suggestion was not sent"],["ההצבעה לא נשלחה","The vote was not sent"],["העצירה בוטלה – ממשיכים!","Stop cancelled – keep going!"],
+["את/ה עכשיו יוצר/ת החדר","You are now the room creator"],["מציע/ה","suggests"],["בעד","For"],["נגד","Against"],["צריך","need"],["עוד","more"],["ממתינות","waiting"],
+["את הביטול כבר ניצלת בסיבוב הזה","You already used your cancel this round"],["את/ה","you"],["יוצר/ת החדר","room creator"],
+["את/ה בוחר/ת","You choose"],["יוצר/ת החדר בוחר/ת","The room creator chooses"],["מחכים ש","Waiting for "],["יתחיל/תתחיל…"," to start…"],
+["יריבים (בוטים)","Opponents (bots)"],["יריבים","Opponents"],["כמה בוטים","How many bots"],["בוט אחד","One bot"],["בוטים","bots"],["בוט","Bot"],["רמת","Level of"],
+["אותיות במשחק","Letters in the game"],["מתוך","of"],["שפה","Language"],["עברית","עברית"],
+["לחצו על אות כדי להוציא אותה מהמשחק (נשארות לפחות","Tap a letter to take it out of the game (at least"],
+["האותיות שיוצר/ת החדר בחר/ה","The letters chosen by the room creator"],["כמה סיבובים?","How many rounds?"],["ללא הגבלה","Unlimited"],
+["כמה מילים מותר בכל קטגוריה?","How many words per category?"],["זמן לכל סיבוב","Time per round"],["דקה","1 min"],["דק׳","min"],["בלי שעון","No timer"],
+["קטגוריות משלכם (נשארו","categories of your own (left:"],["קטגוריות","Categories"],["כדי ללחוץ","To press"],["סיימתי","I'm done"],["תקינות","valid"],
+["הסר מילה","Remove word"],["הסר את","Remove"],["הסר","Remove"],["מהרשימה","from the list"],["ניקוד (תמיד)","Score (always)"],
+["קטגוריה חדשה, למשל: סוגי כלבים","New category, e.g. Dog breeds"],["הוסף","Add"],["אפשר להוסיף עד","You can add up to"],
+["ההגדרות לא נשמרו","Settings were not saved"],["כתבו שם לקטגוריה","Type a category name"],["כבר יש קטגוריה כזו","That category already exists"],
+["אפשר עד","Up to"],["מילה כפולה","Duplicate word"],["עוד מילה","Another word"],["מילה","Word"],["באות","with"],["עד","up to"],
+["הסיבוב נעצר…","Round stopped…"],["חסרות עוד","missing"],["חזרתי לכתוב","Back to writing"],["מחכים ל","Waiting for"],
+["אמרו \"אין לי עוד","said \"I have no more"],["לפסול את התשובה","Reject the answer"],["לפסול את","Reject"],["לאשר את התשובה (היא נכונה)","Accept the answer (it's correct)"],
+["לאשר את","Accept"],["הן אותה תשובה","are the same answer"],["לתת ל","Give "],["נק׳ ב","pts in "],["של","of"],["ו","and"],["התקבל","Accepted"],["לא התקבל","Not accepted"],
+["הצבעת","You voted"],["תיקון","Fix"],["תיקונים שעשית","Fixes you made"],["הצעות תיקון – הרוב קובע","Suggested fixes – majority decides"],["לא תקין","invalid"],
+["נקודות","points"],["שונה ידנית","changed manually"],["ניקוד שלך בסיבוב","Your score this round"],["לתוצאות","To results"],["לסיבוב הבא","Next round"],
+["אישרת – מחכים לשאר","Confirmed – waiting for the others"],["יש","There are"],["הצעות שעוד לא הצבעת עליהן","suggestions you haven't voted on yet"],
+["לסיים את המשחק עכשיו","End the game now"],["להמשיך בלי","Continue without"],["אם מישהו לא מגיב – אפשר יהיה להמשיך בלעדיו בעוד","If someone doesn't respond – you can continue without them in"],
+["שניות","seconds"],["כבר יש הצעה כזו","That suggestion already exists"],["התיקון בוצע","Fix applied"],["ההצעה נשלחה להצבעה","Suggestion sent for a vote"],
+["זו אותה תשובה כמו…","It's the same answer as…"],["אותה תשובה כמו…","Same answer as…"],["זהה ל","is the same as"],["לשנות ניקוד ידנית","Change score manually"],
+["שינוי ניקוד ידני","Manual score change"],["עכשיו","now"],["לצאת מהמשחק? כל מה שעשית יימחק","Leave the game? Everything you did will be deleted"],
+["לצאת מהמשחק?","Leave the game?"],["החברים ימשיכו בלעדייך.","Your friends will continue without you."],["כן, לצאת","Yes, leave"],
+["כן, לסיים","Yes, end it"],["לסיים את המשחק עכשיו?","End the game now?"],["הניקוד של הסיבוב הזה ייכנס לסיכום.","This round's score will be included in the summary."],
+["המשחק עם חברים עוד לא מחובר לשרת (חסרות הגדרות Firebase בקוד)","Online play isn't connected to the server yet (Firebase settings missing)"],
+["אין חיבור לשרת כרגע – נסו שוב בעוד רגע","No server connection right now – try again in a moment"],
+["אין חיבור לשרת – בדקו את הגדרות Firebase","No server connection – check the Firebase settings"],
+["לא הצלחתי לפתוח חדר – בדקו את ההרשאות (Rules) ב-Firebase","Couldn't open a room – check the Rules in Firebase"],
+["כבר תפוס בחדר – בחר/י שם אחר","is already taken in the room – choose another name"],["כבר תפוס","is already taken"],["השם","The name"],
+["הקוד הוא","The code is"],["ספרות","digits"],["לא מצאתי חדר עם הקוד הזה","No room found with that code"],
+["הבקשה נשלחה. מחכים שיוצר/ת החדר יאשר/תאשר…","Request sent. Waiting for the room creator to approve…"],
+["ההצטרפות נכשלה – בדקו חיבור לאינטרנט","Joining failed – check your internet connection"],["יוצר/ת החדר לא אישר/ה את הבקשה.","The room creator didn't approve the request."],
+["החדר נסגר","The room was closed"],["החיבור לחדר נותק","Disconnected from the room"],["יצאת מהחדר","You left the room"],["רוצה להצטרף","wants to join"],
+["אשר","Approve"],["דחה","Decline"],["צריך לכתוב שם (לפחות אות אחת).","Please type a name (at least one letter)."],
+["בואו לשחק ארץ עיר! קוד חדר","Come play Categories! Room code"],["ההזמנה הועתקה – הדביקו בוואטסאפ","Invitation copied – paste it in WhatsApp"],
+["צריך לפחות","At least"],["אותיות","letters"],["קודם הצביעו על ההצעות הפתוחות","First vote on the open suggestions"],["הפעולה נכשלה","The action failed"],
+["אין מילים פסולות","No rejected words"],["הרשימה אופסה","List cleared"],["עוד לא מחובר לשרת","Not connected to the server yet"],["אין חיבור לשרת","No server connection"],
+["מחובר","Connected"],["כן","Yes"],["לשחק","play"],["משחק","Game"],["חברים","friends"],["בוטים","bots"],["החדר","room"],["חדר","Room"]
+];
+var map={},keys=[];P.forEach(function(p){if(!map[p[0]]){map[p[0]]=p[1];keys.push(p[0])}});
+keys.sort(function(a,b){return b.length-a.length});
+var re=new RegExp("(?<![\u05d0-\u05ea])(?:"+keys.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|")+")(?![\u05d0-\u05ea])","g");
+var HEB=/[\u05d0-\u05ea]/;
+function tr(s){if(!s||!HEB.test(s))return s;var o=s.replace(re,function(m){return map[m]});return o===s?s:o.replace(/„/g,"\u201c").replace(/”/g,"\u201d")}
+window.__tr=tr;
+function node(n){
+  if(n.nodeType===3){var v=n.nodeValue;if(HEB.test(v)){var t=tr(v);if(t!==v)n.nodeValue=t}return}
+  if(n.nodeType!==1)return;
+  if(n.tagName==="SCRIPT"||n.tagName==="STYLE")return;
+  ["placeholder","aria-label","title","alt"].forEach(function(a){var v=n.getAttribute&&n.getAttribute(a);if(v&&HEB.test(v)){var t=tr(v);if(t!==v)n.setAttribute(a,t)}});
+  for(var c=n.firstChild;c;c=c.nextSibling)node(c);
+}
+var busy=false;
+new MutationObserver(function(ms){if(busy)return;busy=true;
+  ms.forEach(function(m){
+    if(m.type==="characterData")node(m.target);
+    else if(m.type==="attributes")node(m.target);
+    else m.addedNodes.forEach(node);
+  });busy=false}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
+node(document.body);document.title=tr(document.title);
+})();
+</script>
+<script>
 (() => {
 "use strict";
 /* ===== קטגוריות בסיס (אפשר להוסיף עד 3 משלכם במסך "צור חדר") ===== */
 const BASE_CATS=[{key:"country",label:"ארץ"},{key:"city",label:"עיר"},{key:"animal",label:"חי"},{key:"plant",label:"צומח"},{key:"object",label:"דומם"},{key:"name",label:"שם"},{key:"profession",label:"מקצוע"},{key:"movie",label:"סרט"}];
-const MAX_CUSTOM=3, MIN_CATS=3, STOP_SECONDS=10, HOLD_MS=1200, SKIP_AFTER_MS=30000;
+const MAX_CUSTOM=3, MIN_CATS=3, STOP_SECONDS=10, HOLD_MS=1200, SKIP_AFTER_MS=30000, MIN_LETTERS=3, MAX_BOTS=3;
 /* ===== המילים של הבוט (מהגרסה של מפל) ===== */
 const LETTERS="אבגדהוזחטיכלמנסעפצקרשת".split("");
+const EN_LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const lettersAll=lang=>lang==="en"?EN_LETTERS:LETTERS;
 const FINALS={"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
 const W=(a,b,c,d,e,f,g)=>({country:a,city:b,animal:c,plant:d,object:e,profession:f,movie:g});
 const BOT={
@@ -345,6 +445,39 @@ const BOT={
 };
 const BOT_NAMES={"א":["אורי","אביגיל"],"ב":["בר","בן"],"ג":["גיא","גלי"],"ד":["דניאל","דנה"],"ה":["הדר","הילה"],"ו":["ורד","ויקי"],"ז":["זיו","זוהר"],"ח":["חן","חיים"],"ט":["טל","טליה"],"י":["יואב","יעל"],"כ":["כרמל","כפיר"],"ל":["ליאור","ליה"],"מ":["מאיה","מתן"],"נ":["נועה","נדב"],"ס":["סהר","סתיו"],"ע":["עומר","עדי"],"פ":["פלג","פנינה"],"צ":["צליל","צור"],"ק":["קרן","קובי"],"ר":["רוני","רותם"],"ש":["שירה","שחר"],"ת":["תמר","תומר"]};
 Object.keys(BOT).forEach(l=>{BOT[l].name=BOT_NAMES[l]||[]});
+/* ===== מילים של הבוט באנגלית ===== */
+const WE=(a,b,c,d,e,f,g,h)=>({country:a,city:b,animal:c,plant:d,object:e,profession:f,movie:g,name:h});
+const BOT_EN={
+"A":WE(["Argentina","Australia"],["Amsterdam","Athens"],["Alligator","Ant"],["Apple","Avocado"],["Axe","Armchair"],["Architect","Actor"],["Avatar","Aladdin"],["Adam","Anna"]),
+"B":WE(["Brazil","Belgium"],["Berlin","Boston"],["Bear","Butterfly"],["Banana","Broccoli"],["Bottle","Bed"],["Baker","Builder"],["Batman","Bambi"],["Ben","Bella"]),
+"C":WE(["Canada","China"],["Cairo","Chicago"],["Cat","Camel"],["Carrot","Cherry"],["Chair","Clock"],["Chef","Carpenter"],["Cars","Cinderella"],["Chris","Clara"]),
+"D":WE(["Denmark"],["Dublin","Dallas"],["Dog","Dolphin"],["Daisy","Date"],["Door","Desk"],["Doctor","Dentist"],["Dumbo","Dune"],["Daniel","Dina"]),
+"E":WE(["Egypt","Ecuador"],["Edinburgh"],["Elephant","Eagle"],["Eggplant"],["Envelope","Engine"],["Engineer","Electrician"],["Elf","Encanto"],["Emma","Eli"]),
+"F":WE(["France","Finland"],["Frankfurt","Florence"],["Fox","Frog"],["Fig","Fern"],["Fork","Fan"],["Farmer","Firefighter"],["Frozen","Finding Nemo"],["Frank","Fiona"]),
+"G":WE(["Germany","Greece"],["Geneva","Glasgow"],["Giraffe","Goat"],["Grapes","Garlic"],["Guitar","Glass"],["Gardener","Guard"],["Godzilla","Grease"],["George","Grace"]),
+"H":WE(["Hungary","Honduras"],["Houston","Haifa"],["Horse","Hippo"],["Hazelnut"],["Hammer","Hat"],["Hairdresser","Hunter"],["Hulk","Hook"],["Henry","Hannah"]),
+"I":WE(["Italy","Israel"],["Istanbul"],["Iguana"],["Iris","Ivy"],["Iron","Ink"],["Inventor","Illustrator"],["Inception"],["Isaac","Irene"]),
+"J":WE(["Japan","Jordan"],["Jerusalem","Jakarta"],["Jaguar","Jellyfish"],["Jasmine"],["Jar","Jacket"],["Judge","Journalist"],["Jaws","Joker"],["John","Julia"]),
+"K":WE(["Kenya","Kuwait"],["Kyoto","Kiev"],["Kangaroo","Koala"],["Kiwi","Kale"],["Key","Kettle"],["Kindergarten teacher"],["Kung Fu Panda"],["Kevin","Kate"]),
+"L":WE(["Lebanon","Latvia"],["London","Lisbon"],["Lion","Leopard"],["Lemon","Lettuce"],["Lamp","Laptop"],["Lawyer","Librarian"],["Luca"],["Leo","Lily"]),
+"M":WE(["Mexico","Morocco"],["Madrid","Miami"],["Monkey","Mouse"],["Mango","Melon"],["Mirror","Mug"],["Mechanic","Musician"],["Matrix","Moana"],["Michael","Maya"]),
+"N":WE(["Norway","Nepal"],["Naples","Nairobi"],["Narwhal","Nightingale"],["Nectarine"],["Notebook","Needle"],["Nurse","Navigator"],["Narnia","Nemo"],["Noah","Nina"]),
+"O":WE(["Oman"],["Oslo","Oxford"],["Owl","Octopus"],["Olive","Orange"],["Oven","Oar"],["Optician","Officer"],["Oppenheimer","Onward"],["Oliver","Olivia"]),
+"P":WE(["Portugal","Poland"],["Paris","Prague"],["Penguin","Panda"],["Pear","Potato"],["Pen","Piano"],["Pilot","Painter"],["Pinocchio","Paddington"],["Paul","Pam"]),
+"Q":WE(["Qatar"],["Quebec"],["Quail"],["Quince"],["Quilt"],[],["Quantum of Solace"],["Quinn"]),
+"R":WE(["Russia","Romania"],["Rome","Riga"],["Rabbit","Rhino"],["Radish","Rose"],["Radio","Ring"],["Rabbi","Reporter"],["Rocky","Ratatouille"],["Ron","Rachel"]),
+"S":WE(["Spain","Sweden"],["Seattle","Sydney"],["Snake","Squirrel"],["Strawberry","Spinach"],["Spoon","Sofa"],["Soldier","Singer"],["Shrek","Spiderman"],["Sam","Sarah"]),
+"T":WE(["Thailand","Turkey"],["Tokyo","Toronto"],["Tiger","Turtle"],["Tomato","Tulip"],["Table","Telephone"],["Teacher","Tailor"],["Titanic","Toy Story"],["Tom","Tina"]),
+"U":WE(["Uganda","Uruguay"],["Utrecht"],[],[],["Umbrella"],["Umpire"],["Up","Unbreakable"],["Uri","Ursula"]),
+"V":WE(["Venezuela","Vietnam"],["Vienna","Venice"],["Vulture","Viper"],["Vanilla","Violet"],["Vase","Violin"],["Veterinarian"],["Vertigo"],["Victor","Vera"]),
+"W":WE(["Wales"],["Warsaw","Washington"],["Wolf","Whale"],["Watermelon","Walnut"],["Watch","Wallet"],["Waiter","Writer"],["Wall-E","Wonder Woman"],["William","Wendy"]),
+"X":WE([],["Xiamen"],["Xerus"],[],["Xylophone"],["X-ray technician"],["X-Men"],["Xavier"]),
+"Y":WE(["Yemen"],["Yokohama","York"],["Yak"],["Yam"],["Yo-yo"],["Yoga teacher"],["Yesterday"],["Yael","Yuri"]),
+"Z":WE(["Zambia","Zimbabwe"],["Zurich","Zagreb"],["Zebra"],["Zucchini","Zinnia"],["Zipper"],["Zookeeper"],["Zootopia","Zorro"],["Zoe","Zack"])
+};
+const BOTCFG={easy:[0.5,6000,14000],medium:[0.75,4000,5000],hard:[1,2200,2000]};
+const DIFF_LABEL={easy:"קל",medium:"בינוני",hard:"קשה"};
+
 
 /* ===== עזרים ===== */
 const $=id=>document.getElementById(id);
@@ -352,15 +485,18 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s||"").replace(/\s+/g," ").trim();
 /* מפתח השוואה: "תל-אביב" = "תל אביב", בלי גרשיים וניקוד */
-const key=s=>norm(String(s||"").replace(/[֑-ׇ]/g,m=>m==="־"?" ":"").replace(/[-–—_]/g," ").replace(/['"`׳״’‘“”]/g,""));
-const fc=w=>FINALS[w.charAt(0)]||w.charAt(0);
+const key0=s=>norm(String(s||"").replace(/[֑-ׇ]/g,m=>m==="־"?" ":"").replace(/[-–—_]/g," ").replace(/['"`׳״’‘“”]/g,""));
+const fc=w=>{const c=w.charAt(0);return(FINALS[c]||c).toLowerCase()};
+const key=s=>key0(s).toLowerCase();
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const DEF_SETTINGS={rounds:5,words:3,time:180,cats:BASE_CATS.map(c=>({...c}))};
-function loadSettings(){const s=LS.get("eretz_settings_v3",null);if(!s||!Array.isArray(s.cats)||s.cats.length<MIN_CATS)return clone(DEF_SETTINGS);return{rounds:s.rounds??5,words:s.words??3,time:s.time??180,cats:s.cats}}
+const DEF_SETTINGS={rounds:5,words:3,time:180,lang:window.__UI==="en"?"en":"he",off:[],cats:BASE_CATS.map(c=>({...c}))};
+function loadSettings(){const s=LS.get("eretz_settings_v3",null);if(!s||!Array.isArray(s.cats)||s.cats.length<MIN_CATS)return clone(DEF_SETTINGS);return{rounds:s.rounds??5,words:s.words??3,time:s.time??180,lang:s.lang==="en"?"en":"he",off:Array.isArray(s.off)?s.off:[],cats:s.cats}}
+const DIFFS=["easy","medium","hard"];
+function loadBots(){const b=LS.get("eretz_bots_v1",null);return(Array.isArray(b)&&b.length>=1&&b.length<=MAX_BOTS&&b.every(x=>DIFFS.includes(x)))?b:["medium"]}
 
 /* ===== מצב המשחק ===== */
-const S={myId:"",myName:"",mode:"bot",diff:"medium",host:false,code:"",
+const S={myId:"",myName:"",mode:"bot",bots:loadBots(),host:false,code:"",
   room:null,players:{},props:{},reqs:[],
   my:{rk:"",fields:{}},           /* מה שאני כותב בסיבוב הנוכחי */
   settings:loadSettings(),disq:LS.get("eretz_disq_v2",{}),
@@ -452,11 +588,12 @@ async function putProp(p){if(isBot()){S.props[p.id]=p;onProps();return}try{await
 async function voteProp(id,yes){if(isBot()){S.props[id].votes[S.myId]=yes;onProps();return}try{await propRef(id).update({votes:{[S.myId]:yes}})}catch(e){toast("ההצבעה לא נשלחה")}}
 
 /* ===== מעברים בין שלבי המשחק ===== */
-function pickLetter(used){let pool=LETTERS.filter(l=>!used.includes(l));if(!pool.length){used.length=0;pool=LETTERS}return pool[Math.floor(Math.random()*pool.length)]}
+function activeLetters(set){const all=lettersAll(set&&set.lang),off=(set&&set.off)||[];const a=all.filter(l=>!off.includes(l));return a.length>=MIN_LETTERS?a:all}
+function pickLetter(used,set){const all=activeLetters(set);let pool=all.filter(l=>!used.includes(l));if(!pool.length){used.length=0;pool=all}return pool[Math.floor(Math.random()*pool.length)]}
 function busy(k,ms){if(S.busy[k]&&Date.now()<S.busy[k])return true;S.busy[k]=Date.now()+(ms||1500);return false}
 async function startGame(){
   if(busy("start"))return;const set=clone(S.settings),disq=clone(S.disq);
-  await roomTx(d=>{if(d.phase!=="waiting")return null;const used=[],l=pickLetter(used);used.push(l);
+  await roomTx(d=>{if(d.phase!=="waiting")return null;const used=[],l=pickLetter(used,set);used.push(l);
     return{phase:"playing",settings:set,round:1,letter:l,used,history:[],roundEnd:set.time?Date.now()+set.time*1000:0,finisher:null,cdEnd:0,disq}});
 }
 async function finish(){
@@ -480,7 +617,7 @@ async function advance(rk){
   await roomTx(d=>{if(RK(d)!==rk||d.phase!=="scoring")return null;
     const history=[...(d.history||[]),{l:d.letter,s:t.s,n:t.n}];
     if(d.settings.rounds&&d.round>=d.settings.rounds)return{phase:"ended",history};
-    const used=[...(d.used||[])],l=pickLetter(used);used.push(l);
+    const used=[...(d.used||[])],l=pickLetter(used,d.settings);used.push(l);
     return{phase:"playing",round:d.round+1,letter:l,used,history,roundEnd:d.settings.time?Date.now()+d.settings.time*1000:0,finisher:null,cdEnd:0}});
 }
 async function endGameNow(){
@@ -526,7 +663,7 @@ function onPlayers(){
 function onProps(){if(S.room&&S.room.phase==="scoring")renderScore()}
 function startLocalRound(rk){
   S.my={rk,fields:{}};cats().forEach(c=>S.my.fields[c.key]=[""]);S.dirty=false;S.hostReadyAt=0;
-  if(isBot()&&S.players.bot){S.players.bot.answers={};S.players.bot.ansRK=rk;runBot()}
+  if(isBot()&&botPlayers().length){botPlayers().forEach(b=>{b.answers={};b.ansRK=rk});runBot()}
 }
 
 /* ===== אורות אדומים בשולי המסך וטיימר קבוע (גם כשהמקלדת פתוחה) ===== */
@@ -584,7 +721,7 @@ function renderRoomAll(){
   $("room-title").textContent=isBot()?"משחק נגד הבוט":"חדר המתנה";
   $("room-code-box").classList.toggle("hidden",isBot());
   $("players-box").classList.toggle("hidden",isBot());
-  $("room-bot-box").textContent=isBot()?("יריב: "+(S.players.bot?S.players.bot.name:"")):"";
+  $("room-bot-box").textContent=botsText();
   $("display-code").textContent=S.code||"----";
   renderSettings();renderRoomLive();
 }
@@ -602,10 +739,19 @@ function renderSettings(){
   const ed=canEdit(),s=ed?S.settings:((S.room&&S.room.settings)||S.settings),dis=ed?"":"disabled";
   const seg=(name,opts,val)=>`<div class="seg" data-set="${name}" role="group">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===val}" ${dis}>${l}</button>`).join("")}</div>`;
   const customs=s.cats.filter(c=>c.custom);
+  const botsHTML=isBot()?`<div><div class="label">יריבים (בוטים)</div>
+    <div class="seg" role="group" aria-label="כמה בוטים">${[1,2,3].map(n=>`<button type="button" class="grow" data-bots-n="${n}" aria-pressed="${S.bots.length===n}" ${dis}>${n===1?"בוט אחד":n+" בוטים"}</button>`).join("")}</div>
+    <div class="stack-s" style="margin-top:10px">${S.bots.map((d,i)=>`<div class="row"><span class="bold" style="min-width:58px">בוט ${i+1}</span><div class="seg grow" role="group" aria-label="רמת בוט ${i+1}">${DIFFS.map(v=>`<button type="button" class="grow" data-bot-i="${i}" data-bot-d="${v}" aria-pressed="${d===v}" ${dis}>${DIFF_LABEL[v]}</button>`).join("")}</div></div>`).join("")}</div></div>`:"";
+  const lang=s.lang==="en"?"en":"he",allL=lettersAll(lang),off=(s.off||[]).filter(x=>allL.includes(x));
+  const lettersHTML=`<div><div class="label">אותיות במשחק · ${allL.length-off.length} מתוך ${allL.length}</div>
+    <p class="small muted" style="margin:8px 0">${ed?`לחצו על אות כדי להוציא אותה מהמשחק (נשארות לפחות ${MIN_LETTERS})`:"האותיות שיוצר/ת החדר בחר/ה"}</p>
+    <div class="let-grid" dir="${lang==="en"?"ltr":"rtl"}">${allL.map(l=>`<button type="button" class="cat-chip let-chip" data-let="${l}" aria-pressed="${!off.includes(l)}" ${dis}>${l}</button>`).join("")}</div></div>`;
   $("settings").innerHTML=`
+  ${botsHTML}
   <div><div class="label">כמה סיבובים?</div>${seg("rounds",[[3,"3"],[5,"5"],[7,"7"],[10,"10"],[0,"ללא הגבלה"]],s.rounds)}</div>
   <div><div class="label">כמה מילים מותר בכל קטגוריה?</div>${seg("words",[[2,"2"],[3,"3"],[0,"ללא הגבלה"]],s.words)}</div>
   <div><div class="label">זמן לכל סיבוב</div>${seg("time",[[60,"דקה"],[120,"2 דק׳"],[180,"3 דק׳"],[300,"5 דק׳"],[0,"בלי שעון"]],s.time)}</div>
+  ${lettersHTML}
   <div><div class="label">קטגוריות (${s.cats.length}) · כדי ללחוץ "סיימתי" צריך ${Math.max(1,Math.ceil(s.cats.length*0.7))} תקינות</div>
     <div class="chips">${BASE_CATS.map(b=>{const on=s.cats.some(c=>c.key===b.key);return`<button type="button" class="cat-chip" data-cat-toggle="${b.key}" aria-pressed="${on}" ${dis}>${on?"✓ ":""}${b.label}</button>`}).join("")}
     ${customs.map(c=>`<span class="cat-chip" aria-pressed="true">${esc(c.label)}${ed?`<button type="button" class="x" data-cat-del="${esc(c.key)}" aria-label="הסר ${esc(c.label)}">✕</button>`:""}</span>`).join("")}
@@ -639,7 +785,7 @@ function renderGameShell(){
 function catCardInner(c){
   const L=S.room.letter,lim=S.room.settings.words,f=S.my.fields[c.key]||[""];
   return `<div class="row between"><span class="cat-label">${esc(c.label)}</span><span class="hint" data-hint="${esc(c.key)}"></span></div>
-  <div class="fields" style="margin-top:8px">${f.map((v,i)=>`<div class="row"><input class="input grow" data-in="${esc(c.key)}" data-i="${i}" value="${esc(v)}" aria-label="${esc(c.label)}${i?" – מילה "+(i+1):""}" placeholder="${esc(c.label)} באות ${esc(L)}…" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="30">${i>0?`<button type="button" class="icon-btn" data-act="rm" data-cat="${esc(c.key)}" data-i="${i}" aria-label="הסר מילה">✕</button>`:""}</div>`).join("")}</div>
+  <div class="fields" style="margin-top:8px">${f.map((v,i)=>`<div class="row"><input class="input grow" data-in="${esc(c.key)}" data-i="${i}" value="${esc(v)}" aria-label="${esc(c.label)}${i?" – מילה "+(i+1):""}" placeholder="${esc(c.label)} באות ${esc(L)}…" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="30" dir="auto">${i>0?`<button type="button" class="icon-btn" data-act="rm" data-cat="${esc(c.key)}" data-i="${i}" aria-label="הסר מילה">✕</button>`:""}</div>`).join("")}</div>
   ${!lim||f.length<lim?`<button type="button" class="add-btn" data-act="add" data-cat="${esc(c.key)}">+ עוד מילה${lim?" (עד "+lim+")":""}</button>`:""}`;
 }
 function renderBoard(){$("board").innerHTML=cats().map(c=>`<div class="card" data-card="${esc(c.key)}">${catCardInner(c)}</div>`).join("");cats().forEach(c=>updateCat(c.key))}
@@ -751,23 +897,37 @@ function openScoreSheet(pid,cat){
 
 /* ===== בוט ===== */
 function clearBot(){S.bt.forEach(clearTimeout);S.bt=[]}
+const botPlayers=()=>Object.values(S.players).filter(p=>p.isBot);
+const botName=(i,d)=>"בוט "+(i+1)+" ("+DIFF_LABEL[d]+")";
+const botsText=()=>isBot()?("יריבים: "+S.bots.map((d,i)=>botName(i,d)).join(", ")):"";
+function applyBots(){
+  Object.keys(S.players).forEach(id=>{if(S.players[id].isBot)delete S.players[id]});
+  S.bots.forEach((d,i)=>{const id="bot"+(i+1);S.players[id]={...mkPlayer(id,botName(i,d),true),diff:d,joinedAt:Date.now()+i+1}});
+  const b=$("room-bot-box");if(b)b.textContent=botsText();
+}
+function setBots(n){
+  const cur=S.bots.slice(0,n);while(cur.length<n)cur.push(cur[cur.length-1]||"medium");
+  S.bots=cur;LS.set("eretz_bots_v1",cur);applyBots();renderSettings();
+}
 function runBot(){
-  clearBot();const R=S.room,bot=S.players.bot;if(!bot)return;const rk=RK(R),L=R.letter;
-  const cfg={easy:[0.5,6000,14000],medium:[0.75,4000,5000],hard:[1,2200,2000]}[S.diff];
-  const known=cats().filter(c=>BOT[L]&&BOT[L][c.key]&&BOT[L][c.key].length);
-  const count=Math.round(known.length*cfg[0]),chosen=[...known].sort(()=>Math.random()-.5).slice(0,count),ans={};
-  chosen.forEach((c,i)=>S.bt.push(setTimeout(()=>{
-    if(RK()!==rk||S.room.phase==="scoring")return;
-    const pool=BOT[L][c.key].filter(w=>!(S.disq[c.key]||[]).includes(key(w)));
-    if(pool.length){ans[c.key]=[pool[Math.floor(Math.random()*pool.length)]];updatePlayer("bot",{answers:clone(ans),ansRK:rk})}
-  },(i+1)*cfg[1])));
-  S.bt.push(setTimeout(()=>{if(RK()===rk&&S.room.phase==="playing"&&Object.keys(ans).length>=minNeed())
-    roomTx(d=>(RK(d)===rk&&d.phase==="playing")?{phase:"countdown",finisher:{id:"bot",name:bot.name},cdEnd:Date.now()+STOP_SECONDS*1000}:null)},count*cfg[1]+cfg[2]));
+  clearBot();const R=S.room;if(!R)return;const rk=RK(R),L=R.letter;
+  const dict=(R.settings&&R.settings.lang==="en")?BOT_EN:BOT;
+  botPlayers().forEach(bot=>{
+    const cfg=BOTCFG[bot.diff]||BOTCFG.medium;
+    const known=cats().filter(c=>dict[L]&&dict[L][c.key]&&dict[L][c.key].length);
+    const count=Math.round(known.length*cfg[0]),chosen=[...known].sort(()=>Math.random()-.5).slice(0,count),ans={};
+    chosen.forEach((c,i)=>S.bt.push(setTimeout(()=>{
+      if(RK()!==rk||S.room.phase==="scoring")return;
+      const pool=dict[L][c.key].filter(w=>!(S.disq[c.key]||[]).includes(key(w)));
+      if(pool.length){ans[c.key]=[pool[Math.floor(Math.random()*pool.length)]];updatePlayer(bot.id,{answers:clone(ans),ansRK:rk})}
+    },(i+1)*cfg[1]*(0.8+Math.random()*0.4))));
+    S.bt.push(setTimeout(()=>{if(RK()===rk&&S.room.phase==="playing"&&Object.keys(ans).length>=minNeed())
+      roomTx(d=>(RK(d)===rk&&d.phase==="playing")?{phase:"countdown",finisher:{id:bot.id,name:bot.name},cdEnd:Date.now()+STOP_SECONDS*1000}:null)},count*cfg[1]*1.2+cfg[2]));
+  });
 }
 function openBotRoom(){
   stopListeners();clearBot();S.mode="bot";S.code="";S.props={};S.reqs=[];renderReq();
-  const lb={easy:"קל",medium:"בינוני",hard:"קשה"};
-  S.players={[S.myId]:mkPlayer(S.myId,S.myName),bot:{...mkPlayer("bot","בוט ("+lb[S.diff]+")",true),joinedAt:Date.now()+1}};
+  S.players={[S.myId]:mkPlayer(S.myId,S.myName)};applyBots();
   S.room={host:S.myId,game:1,phase:"waiting",round:0,letter:"",used:[],history:[],settings:clone(S.settings),roundEnd:0,finisher:null,cdEnd:0,cancels:{},disq:{}};
   S.lastPhase="";S.lastRK="";S.my={rk:"",fields:{}};onRoom(S.room);
 }
@@ -776,8 +936,9 @@ function openBotRoom(){
 /* ===== הדבק כאן את ההגדרות מ-Firebase (Project settings > Your apps > Web app) ===== */
 const FIREBASE_CONFIG={apiKey: "AIzaSyDGInEXUp1otNg6FNQulJ0h8fNT3zC4Hy8",authDomain:"eretz-ir-8eb25.firebaseapp.com",projectId:"eretz-ir-8eb25",appId:"1:775882088253:web:79a774ee65701911b26f54"};
   history.pushState({g:1},"");
-addEventListener("popstate",function(){if(confirm("לצאת מהמשחק? כל מה שעשית יימחק")){history.back();}else{history.pushState({g:1},"");}});
-addEventListener("beforeunload",function(e){e.preventDefault();e.returnValue="";});
+const TR=window.__tr||(x=>x);
+addEventListener("popstate",function(){if(confirm(TR("לצאת מהמשחק? כל מה שעשית יימחק"))){history.back();}else{history.pushState({g:1},"");}});
+addEventListener("beforeunload",function(e){if(window.__switching)return;e.preventDefault();e.returnValue="";});
 /* ================================================================================== */
   addEventListener("click",function(){if(!history.state||!history.state.g)history.pushState({g:1},"");},{once:true});
 let DB=null;
@@ -868,13 +1029,17 @@ async function leaveRoom(){
 function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("eretz_theme",t)}catch(e){}
   document.querySelector('meta[name="theme-color"]').setAttribute("content",t==="light"?"#eef2f7":"#0f172a");
   document.querySelectorAll("[data-theme-pick]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themePick===t)))}
+function markUI(){document.querySelectorAll("[data-ui-pick]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.uiPick===window.__UI)))}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ui-pick]");if(!b)return;const v=b.dataset.uiPick;if(v===window.__UI)return;
+  LS.set("eretz_ui",v);
+  const old=LS.get("eretz_settings_v3",null);if(old&&typeof old==="object"){old.lang=v;old.off=[];LS.set("eretz_settings_v3",old)}
+  window.__switching=true;location.reload()});
 $("theme-group").addEventListener("click",e=>{const b=e.target.closest("[data-theme-pick]");if(b)applyTheme(b.dataset.themePick)});
 const enter=()=>{const n=norm($("input-name").value).slice(0,15);if(!n){$("name-err").textContent="צריך לכתוב שם (לפחות אות אחת).";$("name-err").classList.remove("hidden");return}
   $("name-err").classList.add("hidden");S.myName=n;try{localStorage.setItem("eretz_name",n)}catch(e){}$("hello-name").textContent=n;show("lobby")};
 $("btn-enter").addEventListener("click",enter);
 $("input-name").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
 $("btn-change-name").addEventListener("click",()=>show("name"));
-$("diff-group").addEventListener("click",e=>{const b=e.target.closest("[data-diff]");if(!b)return;S.diff=b.dataset.diff;document.querySelectorAll("[data-diff]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
 $("btn-start-bot").addEventListener("click",openBotRoom);
 $("btn-create-room").addEventListener("click",createRoom);
 $("btn-join-room").addEventListener("click",joinRoom);
@@ -882,12 +1047,21 @@ $("input-room-code").addEventListener("keydown",e=>{if(e.key==="Enter")joinRoom(
 $("btn-leave-room").addEventListener("click",leaveRoom);
 $("btn-start").addEventListener("click",startGame);
 $("btn-invite").addEventListener("click",()=>{
-  const u=new URL(location.href);u.hash="";u.search="";u.searchParams.set("room",S.code);const t=`בואו לשחק ארץ עיר! קוד חדר: ${S.code}\n${u.toString()}`;
+  const u=new URL(location.href);u.hash="";u.search="";u.searchParams.set("room",S.code);const t=TR("בואו לשחק ארץ עיר! קוד חדר")+`: ${S.code}\n${u.toString()}`;
   if(navigator.share){navigator.share({text:t}).catch(()=>{});return}
   try{navigator.clipboard.writeText(t).then(()=>toast("ההזמנה הועתקה – הדביקו בוואטסאפ"),()=>toast("קוד החדר: "+S.code))}catch(e){toast("קוד החדר: "+S.code)}
 });
 $("settings").addEventListener("click",e=>{
   if(!canEdit())return;
+  const bd=e.target.closest("[data-bot-d]");
+  if(bd){S.bots[Number(bd.dataset.botI)]=bd.dataset.botD;setBots(S.bots.length);return}
+  const bn=e.target.closest("[data-bots-n]");
+  if(bn){setBots(Number(bn.dataset.botsN));return}
+  const lg=e.target.closest("[data-lang]");
+  if(lg){changeSettings(s=>{s.lang=lg.dataset.lang==="en"?"en":"he";s.off=[]});return}
+  const lt=e.target.closest("[data-let]");
+  if(lt){const k=lt.dataset.let;changeSettings(s=>{const all=lettersAll(s.lang),off=(s.off||[]).filter(x=>all.includes(x)),i=off.indexOf(k);
+    if(i>=0)off.splice(i,1);else{if(all.length-off.length<=MIN_LETTERS){toast("צריך לפחות "+MIN_LETTERS+" אותיות");return false}off.push(k)}s.off=off});return}
   const sb=e.target.closest(".seg[data-set] button");
   if(sb){const name=sb.parentElement.dataset.set,v=Number(sb.dataset.v);changeSettings(s=>{s[name]=v});return}
   const tg=e.target.closest("[data-cat-toggle]");
@@ -947,7 +1121,7 @@ $("btn-clear-learned").addEventListener("click",()=>{S.disq={};saveDisq();badge(
 (async()=>{
   try{let d=window.__TEST_ID__||localStorage.getItem("eretz_dev");if(!d){d="d"+Math.random().toString(36).slice(2,10);localStorage.setItem("eretz_dev",d)}S.myId=d}catch(e){S.myId="d"+Math.random().toString(36).slice(2,10)}
   try{const n=localStorage.getItem("eretz_name");if(n)$("input-name").value=n}catch(e){}
-  applyTheme(document.documentElement.getAttribute("data-theme")||"dark");
+  applyTheme(document.documentElement.getAttribute("data-theme")||"dark");markUI();
   const rp=new URLSearchParams(location.search).get("room");if(rp)$("input-room-code").value=rp.replace(/\D/g,"").slice(0,4);
   badge();setInterval(tick,250);
   try{DB=await initFirebase()}catch(e){DB=null}
