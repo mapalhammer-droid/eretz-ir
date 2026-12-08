@@ -190,6 +190,7 @@ button:disabled{cursor:not-allowed}
   </div>
   <p id="name-err" class="hidden center warn bold small"></p>
   <button id="btn-enter" class="btn btn-amber" type="button">כניסה</button>
+  <p class="small muted center">גרסה 8</p>
 </main>
 
 <!-- ===== מסך 2: בחירת משחק ===== -->
@@ -338,7 +339,7 @@ if(window.__UI!=="en")return;
 var P=[
 ["ארץ עיר אונליין","Categories Online"],["ארץ עיר","Categories"],["פסולות","Rejected"],["להבה סגולה","purple flame"],
 ["ברוכים הבאים לארץ עיר","Welcome to Categories"],["איך קוראים לך?","What's your name?"],["הקלד/י שם","Type a name"],
-["איך המסך ייראה?","How should the screen look?"],["בחירת רקע","Choose theme"],["בהיר","Light"],["כהה","Dark"],["כניסה","Enter"],
+["איך המסך ייראה?","How should the screen look?"],["בחירת רקע","Choose theme"],["בהיר","Light"],["כהה","Dark"],["כניסה","Enter"],["גרסה","Version"],
 ["שלום","Hello"],["החלף שם","Change name"],["משחק נגד בוטים","Play vs bots"],["משחק נגד הבוט","Play vs bot"],
 ["אפשר לבחור עד 3 בוטים ורמת קושי לכל אחד, בהגדרות.","You can choose up to 3 bots and a level for each, in settings."],
 ["להגדרות ולהתחלה","Settings & start"],["אונליין עם חברים","Online with friends"],["מתחבר…","Connecting…"],["צור חדר","Create room"],
@@ -954,9 +955,10 @@ const TR=window.__tr||(x=>x);
 let leaveYes=null;
 function leaveAsk(show,yes){const m=document.getElementById("leave-modal");if(m)m.classList.toggle("hidden",!show);leaveYes=show?(yes||null):null}
 function goOut(){window.__switching=true;history.go(-((window.__ours||1)+1));setTimeout(function(){try{window.close()}catch(e){}},500)}
-addEventListener("popstate",function(){window.__ours=Math.max(0,(window.__ours||1)-1);history.pushState({g:1},"");window.__ours++;window.__needPush=true;leaveAsk(true,goOut)});
+addEventListener("popstate",function(){window.__ours=Math.max(0,(window.__ours||1)-1);if(window.__ours<1){history.pushState({g:1},"");window.__ours++}window.__needPush=true;leaveAsk(true,goOut)});
 /* אנדרואיד/כרום מדלגים על כניסות היסטוריה שנוצרו בלי מגע של המשתמש – לכן דוחפים כניסה חדשה בכל מגע ראשון */
-["pointerdown","touchstart","click","keydown"].forEach(function(t){addEventListener(t,function(){if(window.__needPush){window.__needPush=false;history.pushState({g:1},"");window.__ours=(window.__ours||0)+1}},true)});
+["pointerdown","touchstart","touchend","click","keydown"].forEach(function(t){addEventListener(t,function(){
+  var n=0;while((window.__ours||0)<3&&n<3){history.pushState({g:1},"");window.__ours=(window.__ours||0)+1;n++}window.__needPush=false},true)});
 (function(){var y0=null;
   addEventListener("touchstart",function(e){y0=(window.scrollY<=0&&e.touches.length===1)?e.touches[0].clientY:null},{passive:true});
   addEventListener("touchmove",function(e){if(y0===null)return;var dy=e.touches[0].clientY-y0;
