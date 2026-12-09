@@ -97,6 +97,8 @@ button:disabled{cursor:not-allowed}
 .icon-btn{min-width:48px;min-height:48px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:900;color:var(--faint);flex-shrink:0}
 .add-btn{margin-top:8px;min-height:44px;padding:0 14px;border-radius:12px;border:2px dashed var(--line);font-weight:800;font-size:15px;color:var(--muted)}
 .hint{font-size:14px;font-weight:700;color:var(--bad)}
+.dup-ask{margin-top:8px;padding:10px;border-radius:12px;border:2px solid var(--bad);background:var(--panel)}
+.dup-text{font-weight:800;margin-bottom:8px}
 /* הספירה לאחור + ביטול עצירה (לחיצה ארוכה) */
 .cd-bar{position:fixed;top:0;left:0;right:0;z-index:40;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 0}
 .cd-inner{max-width:36rem;margin:0 auto;background:#be123c;color:#fff;border:2px solid #fcd34d;border-radius:18px;padding:10px 14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
@@ -122,6 +124,16 @@ button:disabled{cursor:not-allowed}
 .tchip{padding:6px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:16px}
 .tchip b{color:var(--accent)}
 .ready-list{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:16px;font-weight:700}
+.cat-chip .cat-tg{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:6px 0 14px}
+.pod-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end}
+.pod-col.empty{visibility:hidden}
+.pod-names{text-align:center;font-weight:900;margin-bottom:6px;direction:rtl}
+.pod-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.pod-name.me{color:var(--amber)}
+.pod-block{border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--panel);border:2px solid var(--amber)}
+.pod-block.p1{background:linear-gradient(#f59e0b55,#f59e0b22)}
+.pod-medal{font-size:28px;line-height:1}.pod-pts{font-weight:900;font-size:18px}
 .end-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--panel)}
 .end-row.me{outline:2px solid var(--amber)}
 .medal{font-size:26px;min-width:36px;text-align:center;font-weight:900}
@@ -284,6 +296,7 @@ button:disabled{cursor:not-allowed}
   <section class="card stack">
     <h2 class="title center">🏆 סוף המשחק!</h2>
     <p id="end-sub" class="center muted"></p>
+    <div id="podium" class="podium" dir="ltr"></div>
     <ul id="end-list" class="stack-s"></ul>
   </section>
   <button id="btn-new-game" class="btn btn-amber" type="button">🔄 משחק חדש עם אותם חברים</button>
@@ -312,9 +325,9 @@ button:disabled{cursor:not-allowed}
 </div>
 <div id="leave-modal" class="hidden modal-bg" style="z-index:80" role="dialog" aria-modal="true" aria-labelledby="leave-title">
   <div class="card stack leave-card center">
-    <div style="font-size:44px;line-height:1">🚪</div>
+    <div id="leave-icon" style="font-size:44px;line-height:1">🚪</div>
     <h3 id="leave-title" class="title">האם אתה רוצה לצאת מארץ עיר אונליין?</h3>
-    <p class="muted small">כל מה שעשית יימחק</p>
+    <p id="leave-sub" class="muted small">כל מה שעשית יימחק</p>
     <div class="row"><button id="leave-no" class="btn btn-blue grow" type="button">לא</button><button id="leave-yes" class="btn btn-blue grow" type="button">כן</button></div>
   </div>
 </div>
@@ -367,10 +380,10 @@ var P=[
 ["האותיות שיוצר/ת החדר בחר/ה","The letters chosen by the room creator"],["כמה סיבובים?","How many rounds?"],["ללא הגבלה","Unlimited"],
 ["כמה מילים מותר בכל קטגוריה?","How many words per category?"],["זמן לכל סיבוב","Time per round"],["דקה","1 min"],["דק׳","min"],["בלי שעון","No timer"],
 ["קטגוריות משלכם (נשארו","categories of your own (left:"],["קטגוריות","Categories"],["כדי ללחוץ","To press"],["סיימתי","I'm done"],["תקינות","valid"],
-["הסר מילה","Remove word"],["הסר את","Remove"],["הסר","Remove"],["מהרשימה","from the list"],["ניקוד (תמיד)","Score (always)"],
+["הסר מילה","Remove word"],["הסר את","Remove"],["הסר","Remove"],["מהרשימה","from the list"],["ניקוד (תמיד)","Score (always)"],["איפוס הגדרות","Reset settings"],["האם אתה רוצה לצאת מהמשחק?","Do you want to leave the game?"],["האם אתה רוצה לחזור ללובי?","Do you want to go back to the lobby?"],["האם לאפס את כל ההגדרות למצבן המקורי?","Reset all settings to their original state?"],["ההגדרות אופסו","Settings reset"],["קטגוריות במשחק","Categories in game"],["אפשר עד 10 קטגוריות במשחק","Up to 10 categories in the game"],["נשמרה – לחצו עליה כדי להוסיף אותה למשחק","Saved – tap it to add it to the game"],["קטגוריה שתוסיפו נשמרת כאן – לחצו עליה כדי להוסיף אותה למשחק, ו-✕ מוחק אותה. אפשר עד","A category you add is saved here – tap it to add it to the game, ✕ deletes it. Up to"],["קטגוריות במשחק.","categories in the game."],
 ["קטגוריה חדשה, למשל: סוגי כלבים","New category, e.g. Dog breeds"],["הוסף","Add"],["אפשר להוסיף עד","You can add up to"],
 ["ההגדרות לא נשמרו","Settings were not saved"],["כתבו שם לקטגוריה","Type a category name"],["כבר יש קטגוריה כזו","That category already exists"],
-["אפשר עד","Up to"],["מילה כפולה","Duplicate word"],["המילה כבר בשימוש בקטגוריה אחרת","This word is already used in another category"],["עוד מילה","Another word"],["מילה","Word"],["באות","with"],["עד","up to"],
+["אפשר עד","Up to"],["מילה כפולה","Duplicate word"],["המילה כבר בשימוש בקטגוריה אחרת","This word is already used in another category"],["כבר כתובה בקטגוריה אחרת. זה אותו דבר?","is already written in another category. Is it the same thing?"],["משמעות שונה","Different meaning"],["אותה משמעות (למחוק)","Same meaning (delete)"],["אישרת: משמעות שונה","Confirmed: different meaning"],["עוד מילה","Another word"],["מילה","Word"],["באות","with"],["עד","up to"],
 ["הסיבוב נעצר…","Round stopped…"],["חסרות עוד","missing"],["חזרתי לכתוב","Back to writing"],["מחכים ל","Waiting for"],
 ["אמרו \"אין לי עוד","said \"I have no more"],["לפסול את התשובה","Reject the answer"],["לפסול את","Reject"],["לאשר את התשובה (היא נכונה)","Accept the answer (it's correct)"],
 ["לאשר את","Accept"],["הן אותה תשובה","are the same answer"],["לתת ל","Give "],["נק׳ ב","pts in "],["של","of"],["ו","and"],["התקבל","Accepted"],["לא התקבל","Not accepted"],
@@ -426,7 +439,7 @@ node(document.body);document.title=tr(document.title);
 "use strict";
 /* ===== קטגוריות בסיס (אפשר להוסיף עד 3 משלכם במסך "צור חדר") ===== */
 const BASE_CATS=[{key:"country",label:"ארץ"},{key:"city",label:"עיר"},{key:"animal",label:"חי"},{key:"plant",label:"צומח"},{key:"object",label:"דומם"},{key:"name",label:"שם"},{key:"profession",label:"מקצוע"},{key:"movie",label:"סרט"}];
-const MAX_CUSTOM=3, MIN_CATS=3, STOP_SECONDS=10, HOLD_MS=1200, SKIP_AFTER_MS=30000, MIN_LETTERS=3, MAX_BOTS=3;
+const MAX_CUSTOM=10, MAX_CATS=10, MIN_CATS=3, STOP_SECONDS=10, HOLD_MS=1200, SKIP_AFTER_MS=30000, MIN_LETTERS=3, MAX_BOTS=3;
 /* ===== המילים של הבוט (מהגרסה של מפל) ===== */
 const LETTERS="אבגדהוזחטיכלמנסעפצקרשת".split("");
 const EN_LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
@@ -504,8 +517,10 @@ const fc=w=>{const c=w.charAt(0);return(FINALS[c]||c).toLowerCase()};
 const key=s=>key0(s).toLowerCase();
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const DEF_SETTINGS={rounds:5,words:3,time:180,lang:window.__UI==="en"?"en":"he",off:[],cats:BASE_CATS.map(c=>({...c}))};
-function loadSettings(){const s=LS.get("eretz_settings_v3",null);if(!s||!Array.isArray(s.cats)||s.cats.length<MIN_CATS)return clone(DEF_SETTINGS);return{rounds:s.rounds??5,words:s.words??3,time:s.time??180,lang:s.lang==="en"?"en":"he",off:Array.isArray(s.off)?s.off:[],cats:s.cats}}
+const DEF_SETTINGS={rounds:3,words:3,time:300,lang:window.__UI==="en"?"en":"he",off:[],cats:BASE_CATS.map(c=>({...c})),pool:[]};
+function loadSettings(){const s=LS.get("eretz_settings_v3",null);if(!s||!Array.isArray(s.cats)||s.cats.length<MIN_CATS)return clone(DEF_SETTINGS);
+  const pool=Array.isArray(s.pool)?s.pool.filter(c=>c&&c.key&&c.label):[];s.cats.filter(c=>c.custom).forEach(c=>{if(!pool.some(x=>x.key===c.key))pool.push({key:c.key,label:c.label,custom:true})});
+  return{rounds:s.rounds??3,words:s.words??3,time:s.time??300,lang:s.lang==="en"?"en":"he",off:Array.isArray(s.off)?s.off:[],cats:s.cats,pool}}
 const DIFFS=["easy","medium","hard"];
 function loadBots(){const b=LS.get("eretz_bots_v1",null);return(Array.isArray(b)&&b.length>=1&&b.length<=MAX_BOTS&&b.every(x=>DIFFS.includes(x)))?b:["medium"]}
 
@@ -653,11 +668,11 @@ async function newGame(){
 
 /* ===== מה שאני כותב: נשמר אוטומטית, בלי צורך ללחוץ "+" ===== */
 /* אותה מילה לא יכולה להופיע בשתי קטגוריות שונות באותו סיבוב – המאוחרת נפסלת (אור אדום) */
-function stampOf(){const rk=RK(S.room);if(S.my.stampRK!==rk){S.my.stampRK=rk;S.my.stamp={}}return S.my.stamp}
+function stampOf(){const rk=RK(S.room);if(S.my.stampRK!==rk){S.my.stampRK=rk;S.my.stamp={};S.my.dupOk={}}return S.my.stamp}
 function crossLosers(){
   const st=stampOf(),by={},lose=new Set();let n=0;
   cats().forEach(c=>(S.my.fields[c.key]||[]).forEach((v,i)=>{const kk=key(v||"");if(!kk)return;(by[kk]=by[kk]||[]).push({c:c.key,i,t:st[c.key+"|"+i]||0,o:n++})}));
-  Object.values(by).forEach(a=>{if(a.length<2)return;a.sort((x,y)=>x.t-y.t||x.o-y.o);const own=a[0].c;a.forEach(e=>{if(e.c!==own)lose.add(e.c+"|"+e.i)})});
+  Object.entries(by).forEach(([kk,a])=>{if(a.length<2)return;a.sort((x,y)=>x.t-y.t||x.o-y.o);const own=a[0].c;a.forEach(e=>{if(e.c!==own&&(S.my.dupOk||{})[e.c+"|"+e.i]!==kk)lose.add(e.c+"|"+e.i)})});
   return lose;
 }
 function updateAllCats(){cats().forEach(c=>updateCat(c.key))}
@@ -773,7 +788,7 @@ function renderRoomLive(){
 function renderSettings(){
   const ed=canEdit(),s=ed?S.settings:((S.room&&S.room.settings)||S.settings),dis=ed?"":"disabled";
   const seg=(name,opts,val)=>`<div class="seg" data-set="${name}" role="group">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===val}" ${dis}>${l}</button>`).join("")}</div>`;
-  const customs=s.cats.filter(c=>c.custom);
+  const customs=ed?(s.pool||[]):s.cats.filter(c=>c.custom),isOn=k=>s.cats.some(c=>c.key===k);
   const botsHTML=isBot()?`<div><div class="label">יריבים (בוטים)</div>
     <div class="seg" role="group" aria-label="כמה בוטים">${[1,2,3].map(n=>`<button type="button" class="grow" data-bots-n="${n}" aria-pressed="${S.bots.length===n}" ${dis}>${n===1?"בוט אחד":n+" בוטים"}</button>`).join("")}</div>
     <div class="stack-s" style="margin-top:10px">${S.bots.map((d,i)=>`<div class="row"><span class="bold" style="min-width:58px">בוט ${i+1}</span><div class="seg grow" role="group" aria-label="רמת בוט ${i+1}">${DIFFS.map(v=>`<button type="button" class="grow" data-bot-i="${i}" data-bot-d="${v}" aria-pressed="${d===v}" ${dis}>${DIFF_LABEL[v]}</button>`).join("")}</div></div>`).join("")}</div></div>`:"";
@@ -782,31 +797,32 @@ function renderSettings(){
     <p class="small muted" style="margin:8px 0">${ed?`לחצו על אות כדי להוציא אותה מהמשחק (נשארות לפחות ${MIN_LETTERS})`:"האותיות שיוצר/ת החדר בחר/ה"}</p>
     <div class="let-grid" dir="${lang==="en"?"ltr":"rtl"}">${allL.map(l=>`<button type="button" class="cat-chip let-chip" data-let="${l}" aria-pressed="${!off.includes(l)}" ${dis}>${l}</button>`).join("")}</div></div>`;
   $("settings").innerHTML=`
+  ${ed?`<button type="button" id="btn-reset-settings" class="btn btn-ghost">↺ איפוס הגדרות</button>`:""}
   ${botsHTML}
   <div><div class="label">כמה סיבובים?</div>${seg("rounds",[[3,"3"],[5,"5"],[7,"7"],[10,"10"],[0,"ללא הגבלה"]],s.rounds)}</div>
   <div><div class="label">כמה מילים מותר בכל קטגוריה?</div>${seg("words",[[2,"2"],[3,"3"],[0,"ללא הגבלה"]],s.words)}</div>
   <div><div class="label">זמן לכל סיבוב</div>${seg("time",[[60,"דקה"],[120,"2 דק׳"],[180,"3 דק׳"],[300,"5 דק׳"],[0,"בלי שעון"]],s.time)}</div>
   ${lettersHTML}
-  <div><div class="label">קטגוריות (${s.cats.length}) · כדי ללחוץ "סיימתי" צריך ${Math.max(1,Math.ceil(s.cats.length*0.7))} תקינות</div>
+  <div><div class="label">קטגוריות במשחק (${s.cats.length}/${MAX_CATS}) · כדי ללחוץ "סיימתי" צריך ${Math.max(1,Math.ceil(s.cats.length*0.7))} תקינות</div>
     <div class="chips">${BASE_CATS.map(b=>{const on=s.cats.some(c=>c.key===b.key);return`<button type="button" class="cat-chip" data-cat-toggle="${b.key}" aria-pressed="${on}" ${dis}>${on?"✓ ":""}${b.label}</button>`}).join("")}
-    ${customs.map(c=>`<span class="cat-chip" aria-pressed="true">${esc(c.label)}${ed?`<button type="button" class="x" data-cat-del="${esc(c.key)}" aria-label="הסר ${esc(c.label)}">✕</button>`:""}</span>`).join("")}
+    ${customs.map(c=>{const on=isOn(c.key);return`<span class="cat-chip" aria-pressed="${on}"><button type="button" class="cat-tg" data-cat-toggle="${esc(c.key)}" ${dis}>${on?"✓ ":""}${esc(c.label)}</button>${ed?`<button type="button" class="x" data-cat-del="${esc(c.key)}" aria-label="הסר ${esc(c.label)}">✕</button>`:""}</span>`}).join("")}
     <span class="cat-chip fixed">ניקוד (תמיד)</span></div>
-    ${ed&&customs.length<MAX_CUSTOM?`<div class="row" style="margin-top:10px"><input id="input-new-cat" class="input grow" maxlength="20" placeholder="קטגוריה חדשה, למשל: סוגי כלבים" enterkeyhint="done"><button type="button" id="btn-add-cat" class="btn btn-blue btn-auto">הוסף</button></div><p class="small muted" style="margin-top:6px">אפשר להוסיף עד ${MAX_CUSTOM} קטגוריות משלכם (נשארו ${MAX_CUSTOM-customs.length})</p>`:""}
+    ${ed&&customs.length<MAX_CUSTOM?`<div class="row" style="margin-top:10px"><input id="input-new-cat" class="input grow" maxlength="20" placeholder="קטגוריה חדשה, למשל: סוגי כלבים" enterkeyhint="done"><button type="button" id="btn-add-cat" class="btn btn-blue btn-auto">הוסף</button></div><p class="small muted" style="margin-top:6px">קטגוריה שתוסיפו נשמרת כאן – לחצו עליה כדי להוסיף אותה למשחק, ו-✕ מוחק אותה. אפשר עד ${MAX_CATS} קטגוריות במשחק.</p>`:""}
   </div>`;
 }
 function changeSettings(fn){
   const s=clone(S.settings);if(fn(s)===false)return;
   const base=BASE_CATS.filter(b=>s.cats.some(c=>c.key===b.key)).map(b=>({key:b.key,label:b.label}));
-  s.cats=[...base,...s.cats.filter(c=>c.custom)];
+  s.cats=[...base,...s.cats.filter(c=>c.custom)];s.pool=s.pool||[];
   S.settings=s;LS.set("eretz_settings_v3",s);renderSettings();
   if(isBot()){S.room.settings=clone(s)}else{clearTimeout(S.setT);S.setT=setTimeout(()=>roomRef().update({settings:S.settings}).catch(()=>toast("ההגדרות לא נשמרו")),300)}
 }
 function addCustomCat(){
   const inp=$("input-new-cat");if(!inp)return;const label=norm(inp.value).slice(0,20);
   if(!label)return toast("כתבו שם לקטגוריה");
-  if(S.settings.cats.some(c=>key(c.label)===key(label))||BASE_CATS.some(c=>key(c.label)===key(label)))return toast("כבר יש קטגוריה כזו");
-  if(S.settings.cats.filter(c=>c.custom).length>=MAX_CUSTOM)return toast("אפשר עד "+MAX_CUSTOM+" קטגוריות משלכם");
-  changeSettings(s=>{s.cats.push({key:"x"+Date.now().toString(36),label,custom:true})});
+  if((S.settings.pool||[]).some(c=>key(c.label)===key(label))||BASE_CATS.some(c=>key(c.label)===key(label)))return toast("כבר יש קטגוריה כזו");
+  if((S.settings.pool||[]).length>=MAX_CUSTOM)return toast("אפשר עד "+MAX_CUSTOM+" קטגוריות משלכם");
+  changeSettings(s=>{s.pool=s.pool||[];s.pool.push({key:"x"+Date.now().toString(36),label,custom:true})});toast("נשמרה – לחצו עליה כדי להוסיף אותה למשחק");
 }
 function renderGameShell(){
   const R=S.room;const scoring=R.phase==="scoring";
@@ -821,6 +837,7 @@ function catCardInner(c){
   const L=S.room.letter,lim=S.room.settings.words,f=S.my.fields[c.key]||[""];
   return `<div class="row between"><span class="cat-label">${esc(c.label)}</span><span class="hint" data-hint="${esc(c.key)}"></span></div>
   <div class="fields" style="margin-top:8px">${f.map((v,i)=>`<div class="row"><input class="input grow" data-in="${esc(c.key)}" data-i="${i}" value="${esc(v)}" aria-label="${esc(c.label)}${i?" – מילה "+(i+1):""}" placeholder="${esc(c.label)} באות ${esc(L)}…" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="30" dir="auto">${i>0?`<button type="button" class="icon-btn" data-act="rm" data-cat="${esc(c.key)}" data-i="${i}" aria-label="הסר מילה">✕</button>`:""}</div>`).join("")}</div>
+  <div class="dup-ask hidden" data-dupbox="${esc(c.key)}"></div>
   ${!lim||f.length<lim?`<button type="button" class="add-btn" data-act="add" data-cat="${esc(c.key)}">+ עוד מילה${lim?" (עד "+lim+")":""}</button>`:""}`;
 }
 function renderBoard(){$("board").innerHTML=cats().map(c=>`<div class="card" data-card="${esc(c.key)}">${catCardInner(c)}</div>`).join("");cats().forEach(c=>updateCat(c.key))}
@@ -833,6 +850,12 @@ function updateCat(k){
     el.classList.toggle("ok",cls==="ok");el.classList.toggle("bad",cls==="bad");
   });
   const h=document.querySelector(`[data-hint="${CSS.escape(k)}"]`);if(h)h.textContent=hint;
+  const box=document.querySelector(`[data-dupbox="${CSS.escape(k)}"]`);
+  if(box){let q=null;document.querySelectorAll(`#board input[data-in="${CSS.escape(k)}"]`).forEach(el=>{if(!q&&lose.has(k+"|"+el.dataset.i))q=el});
+    if(q){const key2=q.dataset.i,w=norm(q.value);const sig=key2+"|"+key(w);
+      if(box.dataset.sig!==sig){box.dataset.sig=sig;box.innerHTML=`<div class="dup-text">⚠️ „${esc(w)}” כבר כתובה בקטגוריה אחרת. זה אותו דבר?</div><div class="row"><button type="button" class="btn btn-ghost grow" data-dup="diff" data-cat="${esc(k)}" data-i="${esc(key2)}">משמעות שונה</button><button type="button" class="btn btn-rose grow" data-dup="same" data-cat="${esc(k)}" data-i="${esc(key2)}">אותה משמעות (למחוק)</button></div>`}
+      box.classList.remove("hidden")}
+    else{box.classList.add("hidden");box.dataset.sig="";box.innerHTML=""}}
 }
 function updatePlayUI(){
   const R=S.room;if(!R)return;const rk=RK(R),me=S.players[S.myId]||{};
@@ -898,7 +921,13 @@ function renderEnd(){
   (R.history||[]).forEach(h=>Object.entries(h.s||{}).forEach(([id,v])=>{tot[id]=(tot[id]||0)+v;names[id]=(h.n&&h.n[id])||names[id]||"";(per[id]=per[id]||[]).push(h.l+" "+v)}));
   allPlayers().forEach(p=>{names[p.id]=p.name;if(!(p.id in tot))tot[p.id]=0});
   const ids=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]),medal=["🥇","🥈","🥉"];
-  $("end-list").innerHTML=ids.map((id,i)=>`<li class="end-row ${id===S.myId?"me":""}"><span class="medal">${medal[i]||i+1}</span><span class="grow"><b>${esc(names[id])}</b><span class="small muted block">${esc((per[id]||[]).join(" · "))}</span></span><span class="big">${tot[id]}</span></li>`).join("");
+  /* דירוג עם תיקו: אותו ניקוד = אותו מקום, והמקום הבא הוא המקום העוקב (1,1,2,3) */
+  const rank={};let r=0,prev=null;ids.forEach(id=>{if(tot[id]!==prev){r++;prev=tot[id]}rank[id]=r});
+  const place=n=>ids.filter(id=>rank[id]===n);
+  const col=(n,h)=>{const g=place(n);if(!g.length)return`<div class="pod-col empty"></div>`;
+    return`<div class="pod-col"><div class="pod-names">${g.map(id=>`<div class="pod-name ${id===S.myId?"me":""}">${esc(names[id])}</div>`).join("")}</div><div class="pod-block p${n}" style="height:${h}px"><span class="pod-medal">${medal[n-1]}</span><span class="pod-pts">${tot[g[0]]}</span></div></div>`};
+  $("podium").innerHTML=col(2,84)+col(1,116)+col(3,64);
+  $("end-list").innerHTML=ids.map((id,i)=>`<li class="end-row ${id===S.myId?"me":""}"><span class="medal">${medal[rank[id]-1]||rank[id]}</span><span class="grow"><b>${esc(names[id])}</b><span class="small muted block">${esc((per[id]||[]).join(" · "))}</span></span><span class="big">${tot[id]}</span></li>`).join("");
   $("end-sub").textContent=(R.history||[]).length+" סיבובים";
   $("btn-new-game").classList.toggle("hidden",!S.host);$("end-wait").classList.toggle("hidden",S.host);
 }
@@ -973,7 +1002,11 @@ const FIREBASE_CONFIG={apiKey: "AIzaSyDGInEXUp1otNg6FNQulJ0h8fNT3zC4Hy8",authDom
   history.pushState({g:1},"");window.__ours=1;window.__needPush=true;
 const TR=window.__tr||(x=>x);
 let leaveYes=null;
-function leaveAsk(show,yes){const m=document.getElementById("leave-modal");if(m)m.classList.toggle("hidden",!show);leaveYes=show?(yes||null):null}
+const LEAVE_PAGE={t:"האם אתה רוצה לצאת מארץ עיר אונליין?",s:"כל מה שעשית יימחק",i:"🚪"};
+const LEAVE_LOBBY={t:"האם אתה רוצה לחזור ללובי?",s:"כל מה שעשית יימחק",i:"🚪"};
+function leaveAsk(show,yes,o){const m=document.getElementById("leave-modal");if(!m)return;
+  if(show){o=o||LEAVE_PAGE;$("leave-title").textContent=o.t;$("leave-sub").textContent=o.s||"";$("leave-sub").classList.toggle("hidden",!o.s);$("leave-icon").textContent=o.i||"🚪"}
+  m.classList.toggle("hidden",!show);leaveYes=show?(yes||null):null}
 function goOut(){window.__switching=true;history.go(-((window.__ours||1)+1));setTimeout(function(){try{window.close()}catch(e){}setTimeout(function(){location.replace("about:blank")},250)},450)}
 addEventListener("popstate",function(){window.__ours=Math.max(0,(window.__ours||1)-1);if(window.__ours<1){history.pushState({g:1},"");window.__ours++}window.__needPush=true;leaveAsk(true,goOut)});
 /* אנדרואיד/כרום מדלגים על כניסות היסטוריה שנוצרו בלי מגע של המשתמש – לכן דוחפים כניסה חדשה בכל מגע ראשון */
@@ -1094,7 +1127,7 @@ $("btn-start-bot").addEventListener("click",openBotRoom);
 $("btn-create-room").addEventListener("click",createRoom);
 $("btn-join-room").addEventListener("click",joinRoom);
 $("input-room-code").addEventListener("keydown",e=>{if(e.key==="Enter")joinRoom()});
-$("btn-leave-room").addEventListener("click",()=>leaveAsk(true,leaveRoom));
+$("btn-leave-room").addEventListener("click",()=>leaveAsk(true,leaveRoom,LEAVE_LOBBY));
 $("btn-start").addEventListener("click",startGame);
 $("btn-invite").addEventListener("click",()=>{
   const u=new URL(location.href);u.hash="";u.search="";u.searchParams.set("room",S.code);const t=TR("בואו לשחק ארץ עיר! קוד חדר")+`: ${S.code}\n${u.toString()}`;
@@ -1115,22 +1148,27 @@ $("settings").addEventListener("click",e=>{
   const sb=e.target.closest(".seg[data-set] button");
   if(sb){const name=sb.parentElement.dataset.set,v=Number(sb.dataset.v);changeSettings(s=>{s[name]=v});return}
   const tg=e.target.closest("[data-cat-toggle]");
-  if(tg){const k=tg.dataset.catToggle;changeSettings(s=>{const on=s.cats.some(c=>c.key===k);if(on){if(s.cats.length<=MIN_CATS){toast("צריך לפחות "+MIN_CATS+" קטגוריות");return false}s.cats=s.cats.filter(c=>c.key!==k)}else s.cats.push({key:k,label:""})});return}
+  if(tg){const k=tg.dataset.catToggle;changeSettings(s=>{const on=s.cats.some(c=>c.key===k);if(on){if(s.cats.length<=MIN_CATS){toast("צריך לפחות "+MIN_CATS+" קטגוריות");return false}s.cats=s.cats.filter(c=>c.key!==k)}else{if(s.cats.length>=MAX_CATS){toast("אפשר עד "+MAX_CATS+" קטגוריות במשחק");return false}const cu=(s.pool||[]).find(c=>c.key===k);s.cats.push(cu?{key:cu.key,label:cu.label,custom:true}:{key:k,label:""})}});return}
   const del=e.target.closest("[data-cat-del]");
-  if(del){const k=del.dataset.catDel;changeSettings(s=>{if(s.cats.length<=MIN_CATS){toast("צריך לפחות "+MIN_CATS+" קטגוריות");return false}s.cats=s.cats.filter(c=>c.key!==k)});return}
+  if(del){const k=del.dataset.catDel;changeSettings(s=>{if(s.cats.some(c=>c.key===k)&&s.cats.length<=MIN_CATS){toast("צריך לפחות "+MIN_CATS+" קטגוריות");return false}s.cats=s.cats.filter(c=>c.key!==k);s.pool=(s.pool||[]).filter(c=>c.key!==k)});return}
+  if(e.target.closest("#btn-reset-settings")){leaveAsk(true,()=>{changeSettings(s=>{s.rounds=DEF_SETTINGS.rounds;s.words=DEF_SETTINGS.words;s.time=DEF_SETTINGS.time;s.off=[];s.cats=BASE_CATS.map(c=>({...c}))});
+    if(isBot()){S.bots=["medium"];LS.set("eretz_bots_v1",S.bots);applyBots();renderSettings()}toast("ההגדרות אופסו")},{t:"האם לאפס את כל ההגדרות למצבן המקורי?",s:"",i:"↺"});return}
   if(e.target.closest("#btn-add-cat"))addCustomCat();
 });
 $("settings").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="input-new-cat"){e.preventDefault();addCustomCat()}});
-$("board").addEventListener("input",e=>{const el=e.target;if(!el.dataset||!el.dataset.in)return;const c=el.dataset.in,i=Number(el.dataset.i);if(!S.my.fields[c])return;const was=key(S.my.fields[c][i]||"");S.my.fields[c][i]=el.value;if(key(el.value)!==was)stampOf()[c+"|"+i]=Date.now();updateAllCats();updatePlayUI();scheduleSync()});
+$("board").addEventListener("input",e=>{const el=e.target;if(!el.dataset||!el.dataset.in)return;const c=el.dataset.in,i=Number(el.dataset.i);if(!S.my.fields[c])return;const was=key(S.my.fields[c][i]||"");S.my.fields[c][i]=el.value;if(key(el.value)!==was){stampOf()[c+"|"+i]=Date.now();delete S.my.dupOk[c+"|"+i]}updateAllCats();updatePlayUI();scheduleSync()});
 $("board").addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.dataset||!e.target.dataset.in)return;e.preventDefault();
   const list=[...document.querySelectorAll("#board input[data-in]")],next=list[list.indexOf(e.target)+1];if(next){next.focus();next.scrollIntoView({block:"center",behavior:"smooth"})}else e.target.blur()});
 $("board").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const c=b.dataset.cat;if(!S.my.fields[c])return;
   if(b.dataset.act==="add"){const lim=S.room.settings.words;if(lim&&S.my.fields[c].length>=lim)return;S.my.fields[c].push("");renderCat(c);const ins=document.querySelectorAll(`#board input[data-in="${CSS.escape(c)}"]`);ins[ins.length-1].focus()}
   else if(b.dataset.act==="rm"){S.my.fields[c].splice(Number(b.dataset.i),1);renderCat(c);updatePlayUI();scheduleSync()}});
+$("board").addEventListener("click",e=>{const b=e.target.closest("[data-dup]");if(!b)return;const c=b.dataset.cat,i=Number(b.dataset.i);if(!S.my.fields[c])return;
+  if(b.dataset.dup==="diff"){stampOf();S.my.dupOk[c+"|"+i]=key(S.my.fields[c][i]||"");updateAllCats();updatePlayUI();scheduleSync();toast("אישרת: משמעות שונה")}
+  else{S.my.fields[c][i]="";renderCat(c);updateAllCats();updatePlayUI();scheduleSync()}});
 $("btn-finish").addEventListener("click",finish);
 $("btn-done").addEventListener("click",async()=>{const rk=RK(),me=S.players[S.myId];if(!me)return;await flushSync();updatePlayer(S.myId,{doneRK:me.doneRK===rk?"":rk})});
-$("btn-exit").addEventListener("click",()=>leaveAsk(true,leaveRoom));
-$("btn-end-exit").addEventListener("click",()=>leaveAsk(true,leaveRoom));
+$("btn-exit").addEventListener("click",()=>leaveAsk(true,leaveRoom,{t:"האם אתה רוצה לצאת מהמשחק?",s:"כל מה שעשית יימחק",i:"🚪"}));
+$("btn-end-exit").addEventListener("click",()=>leaveAsk(true,leaveRoom,{t:"האם אתה רוצה לחזור ללובי?",s:"",i:"🚪"}));
 $("btn-new-game").addEventListener("click",newGame);
 /* לחיצה ארוכה לביטול עצירה */
 let holdT=null;const hb=$("cd-cancel");
