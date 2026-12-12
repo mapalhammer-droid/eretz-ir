@@ -260,7 +260,7 @@ button:disabled{cursor:not-allowed}
         <div id="cd-sec" class="cd-sec">10</div>
       </div>
       <div class="row wrapx">
-        <button id="cd-cancel" class="hold hidden" type="button" aria-label="לחצתי בטעות – החזק/י כדי לבטל את העצירה"><span class="fill"></span><span class="lbl">✋ לחצתי בטעות – החזק/י לביטול</span></button>
+        <button id="cd-cancel" class="hold hidden" type="button" aria-label="לחצתי בטעות – לחיצה אחת לביטול העצירה"><span class="fill"></span><span class="lbl">✋ לחצתי בטעות – לחץ/י לביטול</span></button>
         <span id="cd-note" class="small"></span>
       </div>
     </div>
@@ -359,7 +359,7 @@ var P=[
 ["יציאה למסך הבחירה","Back to menu"],["יציאה מהמשחק","Leave game"],["יציאה","Exit"],["קוד החדר","Room code"],["הזמנת חברים","Invite friends"],
 ["שחקנים בחדר","Players in room"],["הגדרות המשחק","Game settings"],["הגרל אות והתחל","Draw a letter & start"],
 ["סיים/ה! הזמן שנשאר","finished! Time left"],["לחצתי בטעות – החזק/י כדי לבטל את העצירה","Pressed by mistake – hold to cancel the stop"],
-["לחצתי בטעות – החזק/י לביטול","Pressed by mistake – hold to cancel"],["אות","Letter"],["סיבובים","rounds"],["סיבוב","Round"],
+["לחצתי בטעות – לחץ/י לביטול","Pressed by mistake – tap to cancel"],["לחצתי בטעות – לחיצה אחת לביטול העצירה","Pressed by mistake – tap once to cancel the stop"],["אות","Letter"],["סיבובים","rounds"],["סיבוב","Round"],
 ["סיימתי!","I'm done!"],["אין לי עוד – אפשר לסיים בלעדיי","I have no more – you can finish without me"],
 ["לחיצה על מילה או על הניקוד = הצעה לתקן","Tap a word or its score = suggest a fix"],["ניקוד מצטבר","Total score"],
 ["סוף המשחק!","Game over!"],["משחק חדש עם אותם חברים","New game with the same friends"],
@@ -1174,7 +1174,7 @@ $("btn-new-game").addEventListener("click",newGame);
 let holdT=null;const hb=$("cd-cancel");
 function stopHold(){clearTimeout(holdT);holdT=null;hb.classList.remove("holding")}
 function startHold(e){if(e)e.preventDefault();if(holdT)return;hb.classList.add("holding");holdT=setTimeout(()=>{stopHold();cancelStop()},HOLD_MS)}
-hb.addEventListener("pointerdown",startHold);["pointerup","pointerleave","pointercancel"].forEach(t=>hb.addEventListener(t,stopHold));
+hb.addEventListener("click",e=>{e.preventDefault();cancelStop()});
 hb.addEventListener("contextmenu",e=>e.preventDefault());
 hb.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat)startHold(e)});hb.addEventListener("keyup",stopHold);
 $("score-area").addEventListener("click",e=>{
